@@ -49,6 +49,20 @@ class Title extends Model
             );
     }
 
+    public function scopeRelatedByGenres(Builder $query, self $title): Builder
+    {
+        return $query
+            ->where('status', 'published')
+            ->whereKeyNot($title->getKey())
+            ->whereHas('genres', fn (Builder $query) => $query->whereIn(
+                'genres.id',
+                $title->genres->modelKeys(),
+            ))
+            ->with(['genres'])
+            ->withRatingsSummary()
+            ->limit(6);
+    }
+
     public function genres(): BelongsToMany
     {
         return $this->belongsToMany(Genre::class, 'genre_title');

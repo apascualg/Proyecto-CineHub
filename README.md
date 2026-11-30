@@ -135,9 +135,9 @@ La ficha de cada título muestra:
 - Géneros.
 - Reparto y equipo de dirección o creación en la ficha pública.
 - Plataformas de streaming disponibles.
-- Reseñas aprobadas y títulos relacionados en la ficha pública.
+- Hasta seis títulos relacionados en las fichas pública y autenticada.
 
-La ficha para usuarios autenticados también permite valorar el título, escribir reseñas y comentarios, y gestionarlo en listas personales.
+La ficha para usuarios autenticados también permite valorar el título, escribir reseñas y comentarios, y gestionarlo en listas personales. Los títulos relacionados aparecen debajo de las reseñas.
 
 ### 3.3 Búsqueda y filtros
 

@@ -221,5 +221,7 @@
                 <p class="catalog-empty">Todavía no hay reseñas aprobadas para este título.</p>
             @endforelse
         </section>
+
+        @include('catalog._related-titles')
     </article>
 @endsection

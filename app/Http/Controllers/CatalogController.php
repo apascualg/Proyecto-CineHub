@@ -50,15 +50,7 @@ class CatalogController extends Controller
         ]);
 
         $related = Title::query()
-            ->where('status', 'published')
-            ->whereKeyNot($title->id)
-            ->whereHas('genres', fn ($query) => $query->whereIn(
-                'genres.id',
-                $title->genres->pluck('id'),
-            ))
-            ->with(['genres'])
-            ->withRatingsSummary()
-            ->limit(6)
+            ->relatedByGenres($title)
             ->get();
 
         $reviews = $title->reviews()

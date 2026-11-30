@@ -52,7 +52,11 @@ class TitleInteractionController extends Controller
             ->get()
             ->keyBy('type');
 
-        return view('titles.show', compact('title', 'reviews', 'userRating', 'userReview', 'userLists'));
+        $related = Title::query()
+            ->relatedByGenres($title)
+            ->get();
+
+        return view('titles.show', compact('title', 'reviews', 'userRating', 'userReview', 'userLists', 'related'));
     }
 
     public function storeRating(Request $request, Title $title): RedirectResponse

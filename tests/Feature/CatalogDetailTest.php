@@ -97,6 +97,48 @@ class CatalogDetailTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_related_titles_are_shown_to_guests_and_after_reviews_for_users(): void
+    {
+        $user = User::factory()->create();
+        $title = Title::factory()->published()->create();
+        $genre = Genre::factory()->create();
+        $title->genres()->attach($genre);
+
+        $relatedTitles = Title::factory()->published()->count(6)->create();
+        foreach ($relatedTitles as $relatedTitle) {
+            $relatedTitle->genres()->attach($genre);
+        }
+
+        $unrelatedTitle = Title::factory()->published()->create();
+        $unrelatedTitle->genres()->attach(Genre::factory()->create());
+
+        $review = Review::factory()->approved()->create([
+            'title_id' => $title->id,
+            'body' => 'Reseña que aparece antes de los títulos relacionados.',
+        ]);
+
+        $publicResponse = $this->get(route('catalog.show', $title))
+            ->assertOk()
+            ->assertSee('Títulos relacionados');
+        foreach ($relatedTitles as $relatedTitle) {
+            $publicResponse->assertSee($relatedTitle->title);
+        }
+        $publicResponse->assertDontSee($unrelatedTitle->title);
+
+        $userResponse = $this->actingAs($user)
+            ->get(route('titles.show', $title))
+            ->assertOk()
+            ->assertSeeInOrder([
+                $review->body,
+                'Títulos relacionados',
+                $relatedTitles->first()->title,
+            ]);
+        foreach ($relatedTitles as $relatedTitle) {
+            $userResponse->assertSee($relatedTitle->title);
+        }
+        $userResponse->assertDontSee($unrelatedTitle->title);
+    }
+
     public function test_the_detail_displays_configured_streaming_providers(): void
     {
         $user = User::factory()->create();
