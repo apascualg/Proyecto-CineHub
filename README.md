@@ -5,6 +5,7 @@
 ### Requisitos previos
 - [API de TMDB](./docs/obtener-api.md)
 - PHP 8.3 o superior, con las extensiones `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `session`, `tokenizer`, `xml` y `pdo_mysql`.
+- Node.js `^20.19.0` o `>=22.12.0`.
 - MySQL en ejecución.
 
 ### Instalar y configurar
