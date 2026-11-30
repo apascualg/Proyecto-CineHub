@@ -46,25 +46,47 @@ Genera la clave de la aplicación y prepara la base de datos con los datos de de
 ```bash
 php artisan key:generate
 php artisan migrate --seed
-# Si has configurado la API de TMDB esto tardará en terminar!
+# La importación desde TMDB puede tardar unos minutos.
 ```
+
+Otros comandos para la base de datos:
+
+```bash
+php artisan migrate
+```
+
+Aplica las migraciones pendientes sin borrar los datos existentes. Para reiniciar por completo la base de datos local y volver a cargar los datos de demostración:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+> **Atención:** `migrate:fresh` elimina todas las tablas y sus datos antes de crearlas de nuevo. Úsalo solo en desarrollo y cuando quieras reiniciar la base de datos.
+
+Si Git muestra un error de `dubious ownership`, puedes marcar como seguro el directorio concreto del repositorio:
+
+```bash
+git config --global --add safe.directory E:/IA/Projecte-Vibecoding
+```
+
+La ruta debe ser la ruta absoluta de la carpeta del repositorio en tu equipo. Este ajuste confía ese repositorio para Git; no indica que todo el dispositivo sea seguro. No lo añadas si Git no muestra ese error.
 
 Para iniciar la aplicación, Laravel, el servidor de Vite y el worker de colas, ejecuta:
 
 ```bash
-composer run dev
+composer run start
 ```
 
-Abre `http://127.0.0.1:8000` en el navegador. Si prefieres generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.
+Este script inicia el servidor de Laravel, el worker de colas y Vite. Abre `http://127.0.0.1:8000` en el navegador. Si prefieres iniciar solo el servidor de Laravel, ejecuta `php artisan serve` y, en otra terminal, `npm run dev`. Para generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.
 
 ## 1. Descripción del proyecto
 
-**CineHub** será una aplicación web inspirada en Filmaffinity e IMDb para consultar películas y series, valorar contenidos y organizar una biblioteca personal.
+**CineHub** es una aplicación web inspirada en Filmaffinity e IMDb para consultar películas y series, valorar contenidos y organizar una biblioteca personal.
 
-La aplicación permitirá a los usuarios descubrir información sobre películas y series, consultar sus fichas, escribir reseñas, puntuar contenidos y crear listas personales. No tendrá funciones de recomendación ni ninguna otra función de inteligencia artificial para el usuario final.
+La aplicación permite a los usuarios descubrir información sobre películas y series, consultar sus fichas, escribir reseñas, puntuar contenidos y crear listas personales. No ofrece funciones de recomendación ni ninguna otra función de inteligencia artificial para el usuario final.
 
 
-El proyecto no requiere despliegue en Internet. La aplicación se ejecutará y se demostrará en un entorno local durante la presentación.
+El proyecto no requiere despliegue en Internet. La aplicación se ejecuta y se demuestra en un entorno local durante la presentación.
 
 ## 2. Objetivos
 
@@ -99,9 +121,9 @@ Desarrollar una aplicación web funcional para gestionar y valorar un catálogo 
 
 ### 3.2 Catálogo
 
-Cada contenido podrá ser una película o una serie.
+Cada contenido puede ser una película o una serie.
 
-La ficha de un contenido podrá mostrar:
+La ficha de un contenido muestra:
 
 - Título.
 - Título original.
@@ -120,7 +142,7 @@ La ficha de un contenido podrá mostrar:
 
 ### 3.3 Búsqueda y filtros
 
-Los usuarios podrán buscar contenidos por título y aplicar filtros por:
+Los usuarios pueden buscar contenidos por título y aplicar filtros por:
 
 - Tipo de contenido.
 - Género.
@@ -128,24 +150,24 @@ Los usuarios podrán buscar contenidos por título y aplicar filtros por:
 - Puntuación media.
 - Estado de publicación.
 
-Los resultados se mostrarán paginados para evitar cargar todo el catálogo en una única petición.
+Los resultados se muestran paginados para evitar cargar todo el catálogo en una única petición.
 
 ### 3.4 Valoraciones
 
-Los usuarios autenticados podrán puntuar una película o serie con una puntuación de 1 a 10.
+Los usuarios autenticados pueden puntuar una película o serie con una puntuación de 1 a 10.
 
 Reglas:
 
-- Un usuario solo tendrá una valoración activa por contenido.
-- Si vuelve a valorar el mismo contenido, se actualizará la valoración anterior.
-- La puntuación media se calculará a partir de las valoraciones existentes.
-- Las valoraciones deberán pertenecer a usuarios y contenidos válidos.
+- Un usuario solo tiene una valoración activa por contenido.
+- Si vuelve a valorar el mismo contenido, se actualiza la valoración anterior.
+- La puntuación media se calcula a partir de las valoraciones existentes.
+- Las valoraciones pertenecen a usuarios y contenidos válidos.
 
 ### 3.5 Reseñas y comentarios
 
-Los usuarios autenticados podrán escribir una reseña sobre una película o serie.
+Los usuarios autenticados pueden escribir una reseña sobre una película o serie.
 
-La reseña tendrá:
+La reseña tiene:
 
 - Título opcional.
 - Texto.
@@ -153,23 +175,23 @@ La reseña tendrá:
 - Fecha de modificación.
 - Estado de moderación.
 
-El usuario podrá editar o eliminar sus propias reseñas. El administrador podrá ocultar o eliminar reseñas que incumplan las normas de la aplicación.
+El usuario puede editar o eliminar sus propias reseñas. El administrador puede ocultar o eliminar reseñas que incumplen las normas de la aplicación.
 
 ### 3.6 Listas personales
 
-Cada usuario podrá organizar contenidos mediante listas como:
+Cada usuario puede organizar contenidos mediante listas como:
 
 - Favoritos.
 - Pendientes de ver.
 - Vistos.
 
-Para evitar duplicados, un mismo contenido no podrá aparecer dos veces en la misma lista del mismo usuario.
+Para evitar duplicados, un mismo contenido no aparece más de una vez en la misma lista del mismo usuario.
 
-También se podrá permitir que el usuario cree listas personalizadas, por ejemplo, “Películas para el verano” o “Series pendientes”.
+El usuario también puede crear listas personalizadas, por ejemplo, “Películas para el verano” o “Series pendientes”.
 
 ### 3.7 Panel de administración
 
-El administrador podrá:
+El administrador puede:
 
 - Crear películas y series.
 - Editar contenidos.
@@ -180,11 +202,11 @@ El administrador podrá:
 - Moderar reseñas.
 - Revisar estadísticas básicas del catálogo.
 
-El acceso al panel se protegerá mediante roles y middleware de autorización.
+El acceso al panel está protegido mediante roles y middleware de autorización.
 
-## 4. Funciones que no tendrá el proyecto
+## 4. Funciones que no incluye el proyecto
 
-Para mantener claramente definido el alcance, CineHub no incluirá:
+Para mantener claramente definido el alcance, CineHub no incluye:
 
 - Recomendaciones generadas por inteligencia artificial.
 - Chatbot.
@@ -195,25 +217,11 @@ Para mantener claramente definido el alcance, CineHub no incluirá:
 - Funciones de IA visibles para los usuarios.
 - Despliegue obligatorio en Internet.
 
-## 
-Fuente de datos del catálogo
+## Fuente de datos del catálogo
 
-Se pueden utilizar dos estrategias:
+CineHub permite importar el catálogo desde TMDB cuando se configuran credenciales. Para ello, utiliza una clave v3 (`TMDB_API_KEY`) o un token de lectura v4 (`TMDB_API_TOKEN`) en `.env`. La integración con TMDB es opcional y no constituye una función de inteligencia artificial.
 
-### Opción A: catálogo propio
-
-El administrador introducirá las películas, series, géneros y personas desde el panel de administración. Esta opción no necesita ninguna API externa y simplifica la gestión de credenciales.
-
-### Opción B: importación desde TMDB
-
-Se podrá utilizar la API de TMDB para importar datos cinematográficos. En ese caso:
-
-- La clave se guardará en el archivo `.env`.
-- El archivo `.env` se incluirá en `.gitignore`.
-- El repositorio solo tendrá un archivo `.env.example`.
-- Nunca se incluirá una clave real en commits, issues o documentación pública.
-
-La integración con TMDB será opcional y no constituye una función de inteligencia artificial.
+El archivo `.env` está incluido en `.gitignore`; el repositorio solo contiene `.env.example`. No incluyas credenciales reales en commits, issues ni documentación pública. Consulta la [guía para obtener una API de TMDB](./docs/obtener-api.md).
 
 ## Importación de catálogo
 
@@ -230,7 +238,7 @@ php artisan db:seed
 ```
 
 Si `TMDB_API_KEY` o
-`TMDB_API_TOKEN` están configurados en `.env`, también se importará el catálogo
+`TMDB_API_TOKEN` están configurados en `.env`, también se importa el catálogo
 de películas y series desde TMDB.
 
 Al abrir inicio o catálogo, CineHub importa títulos automáticamente en lotes de 102 hasta alcanzar un máximo de 2040. La importación se ejecuta en segundo plano. Mantén un worker de cola activo:
