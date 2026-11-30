@@ -3,7 +3,7 @@
 ## Comando utilizado
 
 ```bash
-php artisan test tests/Feature/Auth tests/Feature/Profile tests/Feature/Database
+php artisan test
 ```
 
 ## Tests implementados
@@ -39,12 +39,11 @@ php artisan test tests/Feature/Auth tests/Feature/Profile tests/Feature/Database
 - Un usuario puede crear listas personalizadas y gestionar sus títulos.
 - El botón «Sorpréndeme» redirige a un título publicado.
 
-### Seeders y datos de demostración
+### Seeders y datos de prueba
 
-- Se crean los usuarios de demostración.
-- Se crean géneros, personas y títulos.
-- Se crean créditos de directores, creadores y actores.
-- Se crean valoraciones, reseñas, comentarios y listas.
+- Las pruebas utilizan factories y datos creados durante cada caso.
+- `DatabaseSeeder` ejecuta únicamente el seeder de catálogo TMDB.
+- Los datos artificiales de demostración ya no se cargan automáticamente.
 - Un usuario puede crear y eliminar comentarios propios sobre reseñas visibles.
 - Un usuario no puede comentar reseñas pendientes de otra persona ni borrar comentarios ajenos.
 - Un administrador puede consultar, aprobar, ocultar y eliminar reseñas.
@@ -56,11 +55,11 @@ php artisan test tests/Feature/Auth tests/Feature/Profile tests/Feature/Database
 Última ejecución de la suite completa:
 
 ```text
-40 tests passed
-153 assertions
+84 tests passed
+326 assertions
 ```
 
-La ejecución incluye las pruebas de autenticación, perfil, autorización, catálogo, seeders, valoraciones, reseñas, comentarios y listas personales. También se verificó que el seeder puede ejecutarse dos veces sin duplicar registros.
+La suite se ejecuta contra la base MySQL independiente `cinehub_test`. PHPUnit deja vacías las credenciales de TMDB para que los tests no lancen importaciones reales. Para repetirla, configura MySQL en `.env`, crea `cinehub_test` siguiendo `docs/04-installacio.md` y ejecuta `php artisan test`.
 
 ## Validaciones adicionales
 

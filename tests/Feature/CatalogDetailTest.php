@@ -69,6 +69,11 @@ class CatalogDetailTest extends TestCase
                 ['name' => 'Netflix Standard with Ads', 'logo_url' => null],
                 ['name' => 'Amazon Prime Video', 'logo_url' => null],
                 ['name' => 'Amazon Prime Video with Ads', 'logo_url' => null],
+                [
+                    'name' => 'SkyShowtime Amazon Channel',
+                    'logo_url' => null,
+                    'url' => 'https://www.themoviedb.org/tv/123/watch',
+                ],
             ],
         ]);
 
@@ -81,11 +86,15 @@ class CatalogDetailTest extends TestCase
             ->assertSee('Amazon Prime Video')
             ->assertDontSee('Amazon Prime Video with Ads')
             ->assertSee('netflix.com')
-            ->assertSee('primevideo.com');
+            ->assertSee('primevideo.com')
+            ->assertSee('https://www.skyshowtime.com/es')
+            ->assertDontSee('themoviedb.org/tv/123/watch');
 
         $this->get(route('catalog.show', $title))
             ->assertOk()
             ->assertSee('Netflix')
-            ->assertSee('Amazon Prime Video');
+            ->assertSee('Amazon Prime Video')
+            ->assertSee('https://www.skyshowtime.com/es')
+            ->assertDontSee('themoviedb.org/tv/123/watch');
     }
 }

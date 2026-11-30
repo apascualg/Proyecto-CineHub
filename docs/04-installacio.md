@@ -8,7 +8,7 @@
 - MySQL.
 - Extensión PHP `pdo_mysql`.
 
-SQLite no es necesario para ejecutar la aplicación con MySQL. Si PHPUnit mantiene la configuración actual de SQLite en memoria, también será necesario habilitar `pdo_sqlite` para ejecutar los tests.
+La aplicación y los tests utilizan MySQL. Los tests usan una base de datos independiente para no modificar los datos de desarrollo.
 
 ## Instalación
 
@@ -41,6 +41,14 @@ DB_PASSWORD=
 
 La contraseña real debe mantenerse fuera de Git.
 
+Para ejecutar los tests, crea también una base de datos vacía llamada `cinehub_test` en el mismo servidor MySQL. Puedes hacerlo desde tu gestor de bases de datos o ejecutar:
+
+```sql
+CREATE DATABASE cinehub_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+PHPUnit usará las credenciales de conexión de `.env`, pero siempre se conectará a `cinehub_test`. Los tests recrean sus tablas, así que nunca asignes a esta variable el nombre de la base de datos de desarrollo ni uses en ella datos que quieras conservar.
+
 ## Base de datos y usuarios de prueba
 
 Ejecutar:
@@ -49,25 +57,17 @@ Ejecutar:
 php artisan migrate --seed
 ```
 
-El seeding crea usuarios y datos de demostración del catálogo:
+El seeding ejecuta únicamente `TmdbCatalogSeeder`. Importa películas y series desde TMDB si existen credenciales válidas; no crea usuarios ni datos de demostración.
 
-- 2 usuarios.
-- 8 géneros.
-- 10 personas.
-- 8 películas y series.
-- Créditos de directores, creadores y actores.
-- 4 valoraciones.
-- 1 reseña.
-- 1 comentario.
-- 1 lista de favoritos con 3 contenidos.
+Para importar desde TMDB, configura `TMDB_API_KEY` o `TMDB_API_TOKEN` en el `.env` local. El proyecto incluye el certificado CA en `storage/certs/cacert.pem`; la ruta se resuelve desde la raíz del proyecto, también si se ejecuta Artisan desde otra carpeta. No hace falta configurar certificados manualmente en PHP ni desactivar la verificación SSL.
+
+La carga automática del catálogo continúa en segundo plano hasta 2040 títulos publicados (20 páginas de 102). Mantén un worker activo con `php artisan queue:work`.
 
 Si las migraciones ya están ejecutadas, se puede ejecutar solo el seeder:
 
 ```bash
 php artisan db:seed
 ```
-
-Los seeders son repetibles y no deberían duplicar los datos principales.
 
 Para reiniciar completamente la base de datos local:
 
@@ -77,29 +77,24 @@ php artisan migrate:fresh --seed
 
 > Este comando elimina todas las tablas y datos existentes. Solo debe utilizarse en desarrollo.
 
-El seeder crea estos usuarios de demostración:
-
-| Rol | Email | Contraseña |
-|---|---|---|
-| Administrador | `admin@cinehub.test` | `password` |
-| Administrador root | `root@cinehub.test` | `root` |
-| Usuario | `user@cinehub.test` | `password` |
-
-Estas credenciales son únicamente para desarrollo local y demostración.
+Las cuentas de demostración han sido eliminadas. Crea usuarios mediante el registro de la aplicación.
 
 ## Ejecutar la aplicación
 
+Para iniciar la web, Vite y el worker de cola necesarios para la importación automática:
+
 ```bash
-php artisan serve
-npm run dev
+composer run start
 ```
+
+Este comando inicia la web, Vite y el worker que procesa los lotes del catálogo en segundo plano. Si se inicia cada servicio por separado, hay que mantener activos `php artisan serve`, `npm run dev` y `php artisan queue:work` en terminales distintas. Los registros de Laravel se guardan en `storage/logs/laravel.log`.
 
 La aplicación estará disponible normalmente en `http://127.0.0.1:8000`.
 
 ## Ejecutar los tests
 
 ```bash
-php artisan test tests/Feature/Auth tests/Feature/Profile tests/Feature/Database
+php artisan test
 ```
 
-Los tests actuales utilizan SQLite en memoria según `phpunit.xml`. Para ejecutarlos hay que habilitar `pdo_sqlite` o cambiar PHPUnit a una base de datos MySQL exclusiva para pruebas.
+Los tests utilizan la base MySQL independiente `cinehub_test`, configurada en `phpunit.xml`. El usuario de MySQL definido en `.env` debe tener permisos sobre esa base.

@@ -2,11 +2,9 @@
 
 namespace App\Support;
 
-use Illuminate\Support\Str;
-
 class StreamingProvider
 {
-    public static function normalize(array $providers, ?string $title = null, ?string $tmdbLink = null): array
+    public static function normalize(array $providers): array
     {
         $normalized = [];
 
@@ -26,11 +24,10 @@ class StreamingProvider
                 continue;
             }
 
-            $providedUrl = is_array($provider) ? ($provider['url'] ?? null) : null;
             $normalized[$key] = [
                 'name' => $canonical,
                 'logo_url' => is_array($provider) ? ($provider['logo_url'] ?? null) : null,
-                'url' => $providedUrl ?: self::officialUrl($canonical, $title) ?: $tmdbLink,
+                'url' => self::officialUrl($canonical),
             ];
         }
 
@@ -63,51 +60,109 @@ class StreamingProvider
         };
     }
 
-    public static function officialUrl(string $name, ?string $title): ?string
+    public static function officialUrl(string $name): ?string
     {
-        $titleQuery = $title ? rawurlencode($title) : null;
+        $providerName = mb_strtolower($name);
+        $homepages = [
+            'skyshowtime' => 'https://www.skyshowtime.com/es',
+            'sky showtime' => 'https://www.skyshowtime.com/es',
+            'netflix' => 'https://www.netflix.com/es/',
+            'prime video' => 'https://www.primevideo.com/',
+            'amazon video' => 'https://www.primevideo.com/',
+            'disney' => 'https://www.disneyplus.com/es-es/',
+            'hbo max' => 'https://play.max.com/',
+            'apple tv' => 'https://tv.apple.com/es/',
+            'paramount' => 'https://www.paramountplus.com/es/',
+            'movistar' => 'https://www.movistarplus.es/',
+            'filmin' => 'https://www.filmin.es/',
+            'atresplayer' => 'https://www.atresplayer.com/',
+            'atres player' => 'https://www.atresplayer.com/',
+            'rtve' => 'https://www.rtve.es/play/',
+            'pluto tv' => 'https://pluto.tv/es/',
+            'rakuten' => 'https://rakuten.tv/es',
+            'mubi' => 'https://mubi.com/es',
+            'youtube' => 'https://www.youtube.com/',
+            'crunchyroll' => 'https://www.crunchyroll.com/',
+            'tivify' => 'https://www.tivify.tv/',
+            'acontra plus' => 'https://acontraplus.com/',
+            'flixolé' => 'https://flixole.com/',
+            'flixole' => 'https://flixole.com/',
+            'animebox' => 'https://anime-box.com/',
+            'kocowa' => 'https://www.kocowa.com/en_us/main',
+            'tencent video' => 'https://wetv.vip/',
+            'philo' => 'https://www.philo.com/',
+            'discovery' => 'https://www.discoveryplus.com/',
+            'hulu' => 'https://www.hulu.com/',
+            'vix' => 'https://vix.com/',
+            'sundance now' => 'https://www.sundancenow.com/',
+            'sony pictures core' => 'https://www.sonypicturescore.com/',
+            'lionsgate' => 'https://www.lionsgateplus.com/es/es/',
+            'jonu play' => 'https://jonuplay.com/',
+            'angel studios' => 'https://www.angel.com/',
+            'hidive' => 'https://www.hidive.com/',
+            'justwatch' => 'https://www.justwatch.com/',
+            'fubo' => 'https://www.fubo.tv/',
+            'criterion channel' => 'https://www.criterionchannel.com/',
+            'lifetime movie club' => 'https://www.lifetimemovieclub.com/',
+            'ovid' => 'https://ovid.tv/',
+            'amc' => 'https://www.amcplus.com/',
+            'britbox' => 'https://www.britbox.com/',
+            'peacock' => 'https://www.peacocktv.com/',
+            'darkroom' => 'https://www.darkroom.film/',
+            'hayu' => 'https://www.hayu.com/',
+            'bloodstream' => 'https://home.bloodstreamtv.com/',
+            'fandor' => 'https://www.fandor.com/',
+            'screambox' => 'https://www.screambox.com/',
+            'midnight pulp' => 'https://www.midnightpulp.com/',
+            'cultpix' => 'https://www.cultpix.com/',
+            'acorn' => 'https://acorn.tv/',
+            'spectrum' => 'https://www.spectrum.com/',
+            'artiflix' => 'https://artiflix.com/',
+            'artify' => 'https://artify.tv/en/',
+            'tnt' => 'https://www.tntdrama.com/',
+            'retrocrush' => 'https://explore.retrocrush.tv/',
+            'asiancrush' => 'https://www.asiancrush.com/',
+            'guidedoc' => 'https://guidedoc.tv/',
+            'pbs' => 'https://www.pbs.org/video/',
+            'shudder' => 'https://www.shudder.com/',
+            'flixfling' => 'https://www.flixfling.com/',
+            'hi-yah' => 'https://www.hi-yah.com/',
+            'hi yah' => 'https://www.hi-yah.com/',
+            'cineverse' => 'https://www.cineverse.com/',
+            'here tv' => 'https://www.heretv.com/',
+            'hallmark' => 'https://www.hallmarkplus.com/',
+            'shadowz' => 'https://www.shadowz.fr/',
+            'kino film collection' => 'https://watch.kinofilmcollection.com/browse',
+            'pure flix' => 'https://www.pureflix.com/',
+            'history vault' => 'https://www.historyvault.com/',
+            'kanopy' => 'https://www.kanopy.com/',
+            'bfi player' => 'https://player.bfi.org.uk/',
+            'arrow' => 'https://www.arrow-player.com/',
+            'pash' => 'https://www.pash.tv/',
+            'starz' => 'https://www.starz.com/',
+            'moviesphere' => 'https://moviesphereplus.com/',
+            'the great courses' => 'https://www.thegreatcoursesplus.com/',
+            'bbc player' => 'https://www.bbc.co.uk/iplayer',
+            'dove' => 'https://www.dovechannel.com/',
+            'passionflix' => 'https://passionflix.com/',
+            'mgm plus' => 'https://www.mgmplus.com/',
+            'mgm+' => 'https://www.mgmplus.com/',
+        ];
 
-        return match ($name) {
-            'Netflix' => $titleQuery
-                ? 'https://www.netflix.com/es/search?q='.$titleQuery
-                : 'https://www.netflix.com/es/',
-            'Amazon Prime Video' => $titleQuery
-                ? 'https://www.primevideo.com/search/ref=atv_nb_sr?phrase='.$titleQuery
-                : 'https://www.primevideo.com/',
-            'Disney+' => $titleQuery
-                ? 'https://www.disneyplus.com/es-es/search?q='.$titleQuery
-                : 'https://www.disneyplus.com/es-es/',
-            'HBO Max' => $titleQuery
-                ? 'https://play.max.com/search?q='.$titleQuery
-                : 'https://play.max.com/',
-            'Apple TV' => $titleQuery
-                ? 'https://tv.apple.com/es/search?term='.$titleQuery
-                : 'https://tv.apple.com/es/',
-            'Paramount+' => $titleQuery
-                ? 'https://www.paramountplus.com/es/search/?query='.$titleQuery
-                : 'https://www.paramountplus.com/es/',
-            'Movistar Plus+' => $titleQuery
-                ? 'https://www.movistarplus.es/buscador?buscar='.$titleQuery
-                : 'https://www.movistarplus.es/',
-            'Filmin' => $titleQuery
-                ? 'https://www.filmin.es/buscar?q='.$titleQuery
-                : 'https://www.filmin.es/',
-            'SkyShowtime' => 'https://www.skyshowtime.com/es/',
-            'Atresplayer' => $titleQuery
-                ? 'https://www.atresplayer.com/buscar/?q='.$titleQuery
-                : 'https://www.atresplayer.com/',
-            'RTVE Play' => 'https://www.rtve.es/play/',
-            'Pluto TV' => 'https://pluto.tv/es/search',
-            'Rakuten TV' => $titleQuery
-                ? 'https://rakuten.tv/es/search?q='.$titleQuery
-                : 'https://rakuten.tv/es',
-            'MUBI' => $titleQuery
-                ? 'https://mubi.com/es/search?q='.$titleQuery
-                : 'https://mubi.com/es',
-            'YouTube' => $titleQuery
-                ? 'https://www.youtube.com/results?search_query='.$titleQuery
-                : 'https://www.youtube.com/',
-            default => null,
-        };
+        foreach ($homepages as $provider => $homepage) {
+            if (str_contains($providerName, $provider)) {
+                return $homepage;
+            }
+        }
+
+        if (str_contains($providerName, 'amazon channel')) {
+            return 'https://www.primevideo.com/';
+        }
+
+        if (str_contains($providerName, 'roku premium channel')) {
+            return 'https://www.roku.com/';
+        }
+
+        return null;
     }
 }
