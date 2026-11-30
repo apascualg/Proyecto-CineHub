@@ -115,7 +115,6 @@ Desarrollar una aplicación web funcional para gestionar y valorar un catálogo 
 - Registro de usuario.
 - Inicio de sesión.
 - Cierre de sesión.
-- Recuperación de contraseña, si se desea incluir.
 - Edición del perfil.
 - Consulta de las reseñas y valoraciones realizadas.
 
