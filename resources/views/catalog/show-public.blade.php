@@ -18,6 +18,7 @@
                     <p class="title-detail__original">{{ $title->original_title }}</p>
                 @endif
                 <p class="title-detail__meta">{{ $title->release_date?->format('Y') ?: 'Sin año' }} · {{ $title->genres->pluck('name')->join(' · ') ?: 'Sin género' }}</p>
+                @include('titles._runtime-metadata')
                 <p class="title-detail__synopsis">{{ $title->synopsis ?: 'Este título todavía no tiene sinopsis.' }}</p>
                 <div class="title-detail__score">
                     <strong>{{ $title->ratings_avg_score ? number_format($title->ratings_avg_score, 1) : 'Sin nota' }}</strong>

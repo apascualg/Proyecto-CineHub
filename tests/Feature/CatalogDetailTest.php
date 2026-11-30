@@ -50,6 +50,43 @@ class CatalogDetailTest extends TestCase
             ->assertSee($review->body);
     }
 
+    public function test_movie_and_series_runtime_metadata_is_shown_on_public_and_user_details(): void
+    {
+        $user = User::factory()->create();
+        $movie = Title::factory()->published()->create([
+            'type' => 'movie',
+            'duration_minutes' => 126,
+        ]);
+        $series = Title::factory()->published()->create([
+            'type' => 'series',
+            'duration_minutes' => 45,
+            'seasons_count' => 3,
+            'episodes_count' => 24,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('titles.show', $movie))
+            ->assertOk()
+            ->assertSee('Duración: 126 min');
+
+        $this->get(route('catalog.show', $movie))
+            ->assertOk()
+            ->assertSee('Duración: 126 min');
+
+        $this->actingAs($user)
+            ->get(route('titles.show', $series))
+            ->assertOk()
+            ->assertSee('3 temporadas')
+            ->assertSee('24 episodios')
+            ->assertSee('45 min por episodio');
+
+        $this->get(route('catalog.show', $series))
+            ->assertOk()
+            ->assertSee('3 temporadas')
+            ->assertSee('24 episodios')
+            ->assertSee('45 min por episodio');
+    }
+
     public function test_a_draft_title_is_not_available_in_the_public_detail(): void
     {
         $user = User::factory()->create();

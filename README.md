@@ -40,7 +40,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Genera la clave de la aplicación y prepara la base de datos con los datos de demostración:
+Genera la clave, crea las tablas y ejecuta el seeder. Si configuras credenciales de TMDB en `.env`, este importa títulos desde TMDB:
 
 ```bash
 php artisan key:generate
@@ -48,19 +48,19 @@ php artisan migrate --seed
 # La importación desde TMDB puede tardar unos minutos.
 ```
 
-Otros comandos para la base de datos:
+Para aplicar solo las migraciones, sin ejecutar el seeder:
 
 ```bash
 php artisan migrate
 ```
 
-Aplica las migraciones pendientes sin borrar los datos existentes. Para reiniciar por completo la base de datos local y volver a cargar los datos de demostración:
+`php artisan migrate` aplica las migraciones pendientes sin borrar los datos existentes. Para reconstruir la base de datos local y volver a ejecutar el seeder:
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-> **Atención:** `migrate:fresh` elimina todas las tablas y sus datos antes de crearlas de nuevo. Úsalo solo en desarrollo y cuando quieras reiniciar la base de datos.
+> **Atención:** `migrate:fresh` elimina todas las tablas y sus datos antes de crearlas de nuevo. Úsalo solo en desarrollo. La importación de títulos requiere credenciales de TMDB.
 
 Si Git muestra un error de `dubious ownership`, puedes marcar como seguro el directorio concreto del repositorio:
 
@@ -114,6 +114,7 @@ Desarrollar una aplicación web funcional para gestionar y valorar un catálogo 
 - Registro de usuario.
 - Inicio de sesión.
 - Cierre de sesión.
+- Recuperación de contraseña.
 - Edición del perfil.
 - Consulta de las reseñas y valoraciones realizadas.
 
@@ -121,31 +122,31 @@ Desarrollar una aplicación web funcional para gestionar y valorar un catálogo 
 
 Cada contenido puede ser una película o una serie.
 
-La ficha de un contenido muestra:
+La ficha de cada título muestra:
 
 - Título.
 - Título original.
 - Tipo: película o serie.
 - Sinopsis.
-- Fecha de estreno.
-- Duración o número de temporadas.
-- Puntuación media de los usuarios.
+- Año de estreno.
+- Duración en películas; temporadas, episodios y duración por episodio en series, cuando esos datos están disponibles.
+- Puntuación media, que combina las valoraciones de usuarios y la nota de TMDB cuando existe.
 - Póster.
-- Imagen de portada.
 - Géneros.
-- Director o creador.
-- Reparto principal.
-- Reseñas de los usuarios.
+- Reparto y equipo de dirección o creación en la ficha pública.
+- Plataformas de streaming disponibles.
+- Reseñas aprobadas y títulos relacionados en la ficha pública.
+
+La ficha para usuarios autenticados también permite valorar el título, escribir reseñas y comentarios, y gestionarlo en listas personales.
 
 ### 3.3 Búsqueda y filtros
 
-Los usuarios pueden buscar contenidos por título y aplicar filtros por:
+Todos los visitantes pueden buscar por título y filtrar por tipo y género. Los usuarios autenticados también pueden filtrar por:
 
-- Tipo de contenido.
-- Género.
 - Año de estreno.
 - Puntuación media.
-- Estado de publicación.
+- Director.
+- Actor.
 
 Los resultados se muestran paginados para evitar cargar todo el catálogo en una única petición.
 
@@ -157,14 +158,14 @@ Reglas:
 
 - Un usuario solo tiene una valoración activa por contenido.
 - Si vuelve a valorar el mismo contenido, se actualiza la valoración anterior.
-- La puntuación media se calcula a partir de las valoraciones existentes.
+- La puntuación media combina las valoraciones de usuarios y, cuando existe, la nota de TMDB.
 - Las valoraciones pertenecen a usuarios y contenidos válidos.
 
 ### 3.5 Reseñas y comentarios
 
-Los usuarios autenticados pueden escribir una reseña sobre una película o serie.
+Los usuarios autenticados pueden escribir reseñas sobre películas y series.
 
-La reseña tiene:
+Cada reseña tiene:
 
 - Título opcional.
 - Texto.
@@ -172,7 +173,7 @@ La reseña tiene:
 - Fecha de modificación.
 - Estado de moderación.
 
-El usuario puede editar o eliminar sus propias reseñas. El administrador puede ocultar o eliminar reseñas que incumplen las normas de la aplicación.
+Los usuarios pueden editar o eliminar sus propias reseñas y comentar reseñas aprobadas o propias. También pueden editar y eliminar sus propios comentarios. Las reseñas nuevas pasan a moderación; el administrador puede aprobarlas, ocultarlas o eliminarlas.
 
 ### 3.6 Listas personales
 
