@@ -132,7 +132,6 @@ La ficha de un contenido muestra:
 - Puntuación media de los usuarios.
 - Póster.
 - Imagen de portada.
-- Tráiler, si existe.
 - Géneros.
 - Director o creador.
 - Reparto principal.
