@@ -74,6 +74,7 @@ Para iniciar la aplicación, Laravel, el servidor de Vite y el worker de colas, 
 
 ```bash
 composer run start
+# Esto sirve para la act
 ```
 
 Este script inicia el servidor de Laravel, el worker de colas y Vite. Abre `http://127.0.0.1:8000` en el navegador. Si prefieres iniciar solo el servidor de Laravel, ejecuta `php artisan serve` y, en otra terminal, `npm run dev`. Para generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.
@@ -244,3 +245,11 @@ Al abrir inicio o catálogo, CineHub importa títulos automáticamente en lotes 
 ```bash
 php artisan queue:work
 ```
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| Administrador | `admin@cinehub.test` | `password` |
+| Administrador root | `root@cinehub.test` | `root` |
+| Usuario | `user@cinehub.test` | `password` |
+
+Estos son los usuarios de ejemplo.
