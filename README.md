@@ -1,5 +1,62 @@
 # CineHub
 
+## Guía de instalación
+
+### Requisitos previos
+- [API de TMDB](./docs/obtener-api.md)
+- PHP 8.3 o superior, con las extensiones `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `session`, `tokenizer`, `xml` y `pdo_mysql`.
+- Composer.
+- Node.js `^20.19.0` o `>=22.12.0` y npm.
+- MySQL en ejecución.
+
+### Instalar y configurar
+
+Desde la carpeta raíz del proyecto, instala las dependencias de PHP y JavaScript:
+
+```bash
+composer install
+npm install
+```
+
+Crea el archivo de entorno. En PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+En macOS o Linux:
+
+```bash
+cp .env.example .env
+```
+
+Crea una base de datos MySQL llamada `cinehub` y configura en `.env` sus credenciales:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cinehub
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Genera la clave de la aplicación y prepara la base de datos con los datos de demostración:
+
+```bash
+php artisan key:generate
+php artisan migrate --seed
+# Si has configurado la API de TMDB esto tardará en terminar!
+```
+
+Para iniciar la aplicación, Laravel, el servidor de Vite y el worker de colas, ejecuta:
+
+```bash
+composer run dev
+```
+
+Abre `http://127.0.0.1:8000` en el navegador. Si prefieres generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.
+
 ## 1. Descripción del proyecto
 
 **CineHub** será una aplicación web inspirada en Filmaffinity e IMDb para consultar películas y series, valorar contenidos y organizar una biblioteca personal.
