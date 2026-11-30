@@ -33,7 +33,6 @@ class TitleController extends Controller
         unset($validated['genres']);
         $validated['streaming_providers'] = $this->parseStreamingProviders(
             $validated['streaming_providers'] ?? null,
-            $validated['title'] ?? null,
         );
 
         DB::transaction(function () use ($validated, $genres): void {
@@ -59,7 +58,6 @@ class TitleController extends Controller
         unset($validated['genres']);
         $validated['streaming_providers'] = $this->parseStreamingProviders(
             $validated['streaming_providers'] ?? null,
-            $validated['title'] ?? $title->title,
         );
 
         DB::transaction(function () use ($title, $validated, $genres): void {
@@ -84,7 +82,7 @@ class TitleController extends Controller
         return back()->with('status', 'Estado del título actualizado correctamente.');
     }
 
-    private function parseStreamingProviders(?string $value, ?string $title = null): array
+    private function parseStreamingProviders(?string $value): array
     {
         if ($value === null || trim($value) === '') {
             return [];
@@ -96,6 +94,6 @@ class TitleController extends Controller
             ->map(fn (string $name): array => ['name' => $name, 'logo_url' => null])
             ->all();
 
-        return StreamingProvider::normalize($providers, $title);
+        return StreamingProvider::normalize($providers);
     }
 }

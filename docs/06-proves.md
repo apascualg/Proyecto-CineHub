@@ -3,7 +3,7 @@
 ## Comando utilizado
 
 ```bash
-php artisan test tests/Feature/Auth tests/Feature/Profile tests/Feature/Database
+php artisan test
 ```
 
 ## Tests implementados
@@ -55,11 +55,11 @@ php artisan test tests/Feature/Auth tests/Feature/Profile tests/Feature/Database
 Última ejecución de la suite completa:
 
 ```text
-40 tests passed
-153 assertions
+84 tests passed
+326 assertions
 ```
 
-La ejecución incluye las pruebas de autenticación, perfil, autorización, catálogo, seeders, valoraciones, reseñas, comentarios y listas personales. También se verificó que el seeder puede ejecutarse dos veces sin duplicar registros.
+La suite se ejecuta contra la base MySQL independiente `cinehub_test`. PHPUnit deja vacías las credenciales de TMDB para que los tests no lancen importaciones reales. Para repetirla, configura MySQL en `.env`, crea `cinehub_test` siguiendo `docs/04-installacio.md` y ejecuta `php artisan test`.
 
 ## Validaciones adicionales
 

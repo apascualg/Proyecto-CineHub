@@ -53,10 +53,7 @@ class TmdbTitleImporter
                     ? rtrim(config('tmdb.image_base_url'), '/').'/original'.$data['backdrop_path']
                     : null,
                 'trailer_url' => null,
-                'streaming_providers' => $this->streamingProviders(
-                    $data,
-                    $titleValue,
-                ),
+                'streaming_providers' => $this->streamingProviders($data),
                 'status' => 'published',
             ];
 
@@ -193,13 +190,12 @@ class TmdbTitleImporter
         return $slug;
     }
 
-    private function streamingProviders(array $data, string $title): array
+    private function streamingProviders(array $data): array
     {
         $regions = $data['watch/providers']['results'] ?? [];
         $region = config('tmdb.region', 'ES');
         $providerData = $regions[$region] ?? ($regions['US'] ?? null);
         $providers = $providerData['flatrate'] ?? [];
-        $tmdbLink = $providerData['link'] ?? null;
 
         $normalized = collect($providers)
             ->map(fn (array $provider): array => [
@@ -210,6 +206,6 @@ class TmdbTitleImporter
             ])
             ->all();
 
-        return StreamingProvider::normalize($normalized, $title, $tmdbLink);
+        return StreamingProvider::normalize($normalized);
     }
 }

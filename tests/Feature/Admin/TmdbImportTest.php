@@ -255,6 +255,24 @@ class TmdbImportTest extends TestCase
         });
     }
 
+    public function test_tmdb_uses_the_bundled_ca_when_env_path_is_from_another_computer(): void
+    {
+        config([
+            'tmdb.token' => null,
+            'tmdb.api_key' => 'test-v3-key',
+            'tmdb.ca_bundle' => 'Z:\\old-computer\\certs\\cacert.pem',
+        ]);
+
+        Http::fake([
+            '*' => Http::response(['results' => []], 200),
+        ]);
+
+        $results = app(\App\Services\TmdbService::class)->search('Matrix', 'movie');
+
+        $this->assertSame([], $results);
+        Http::assertSent(fn ($request): bool => str_contains($request->url(), '/search/movie'));
+    }
+
     public function test_discover_can_filter_by_genre_and_sort_by_rating(): void
     {
         config([

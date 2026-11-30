@@ -112,8 +112,31 @@ class TmdbService
     {
         $caBundle = config('tmdb.ca_bundle');
 
-        return is_string($caBundle) && is_file($caBundle)
-            ? $caBundle
-            : true;
+        if (is_string($caBundle) && trim($caBundle) !== '') {
+            $configuredPath = $this->isAbsolutePath($caBundle)
+                ? $caBundle
+                : base_path($caBundle);
+
+            if (is_file($configuredPath) && is_readable($configuredPath)) {
+                return realpath($configuredPath) ?: $configuredPath;
+            }
+        }
+
+        $bundledPath = base_path('storage/certs/cacert.pem');
+
+        if (is_file($bundledPath) && is_readable($bundledPath)) {
+            return realpath($bundledPath) ?: $bundledPath;
+        }
+
+        throw new RuntimeException(
+            'No se encuentra el certificado CA de TMDB. Comprueba storage/certs/cacert.pem o TMDB_CA_BUNDLE en .env.',
+        );
+    }
+
+    private function isAbsolutePath(string $path): bool
+    {
+        return str_starts_with($path, '/')
+            || str_starts_with($path, '\\\\')
+            || preg_match('/^[A-Za-z]:[\\\\\/]/', $path) === 1;
     }
 }
