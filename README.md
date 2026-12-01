@@ -253,3 +253,5 @@ php artisan queue:work
 | Usuario | `user@cinehub.test` | `password` |
 
 Estos son los usuarios de ejemplo.
+
+test
