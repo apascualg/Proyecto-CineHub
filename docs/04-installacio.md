@@ -1,34 +1,36 @@
-# Instalación y configuración
+## Guía de instalación
+### Requisitos previos
+- [API de TMDB](./docs/obtener-api.md)
+- PHP 8.3 o superior, con las extensiones `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `session`, `tokenizer`, `xml` y `pdo_mysql`.
+- Node.js `^20.19.0` o `>=22.12.0`.
+- MySQL en ejecución.
 
-## Requisitos
+### Instalar y configurar
 
-- PHP 8.3 o superior.
-- Composer.
-- Node.js y npm.
-- MySQL.
-- Extensión PHP `pdo_mysql`.
-
-La aplicación y los tests utilizan MySQL. Los tests usan una base de datos independiente para no modificar los datos de desarrollo.
-
-## Instalación
-
-Desde la raíz del proyecto:
+Descargamos este proyecto con la siguiente comanda:
+```bash
+git clone https://github.com/apascualg/Proyecto-CineHub.git
+```
+Desde la carpeta raíz del proyecto, instala las dependencias de PHP y JavaScript:
 
 ```bash
 composer install
 npm install
 ```
 
-Crear el archivo de entorno:
+Crea el archivo de entorno. En PowerShell:
 
-```bash
-copy .env.example .env
-php artisan key:generate
+```powershell
+Copy-Item .env.example .env
 ```
 
-## Configuración de MySQL
+En macOS o Linux:
 
-Crear una base de datos para CineHub y configurar el `.env`:
+```bash
+cp .env.example .env
+```
+
+Crea una base de datos MySQL llamada `cinehub` y configura en `.env` sus credenciales:
 
 ```dotenv
 DB_CONNECTION=mysql
@@ -39,62 +41,40 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-La contraseña real debe mantenerse fuera de Git.
-
-Para ejecutar los tests, crea también una base de datos vacía llamada `cinehub_test` en el mismo servidor MySQL. Puedes hacerlo desde tu gestor de bases de datos o ejecutar:
-
-```sql
-CREATE DATABASE cinehub_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-PHPUnit usará las credenciales de conexión de `.env`, pero siempre se conectará a `cinehub_test`. Los tests recrean sus tablas, así que nunca asignes a esta variable el nombre de la base de datos de desarrollo ni uses en ella datos que quieras conservar.
-
-## Base de datos y usuarios de prueba
-
-Ejecutar:
+Genera la clave, crea las tablas y ejecuta el seeder. Si configuras credenciales de TMDB en `.env`, este importa títulos desde TMDB:
 
 ```bash
+php artisan key:generate
 php artisan migrate --seed
+# La importación desde TMDB puede tardar unos minutos.
 ```
 
-El seeding ejecuta únicamente `TmdbCatalogSeeder`. Importa películas y series desde TMDB si existen credenciales válidas; no crea usuarios ni datos de demostración.
-
-Para importar desde TMDB, configura `TMDB_API_KEY` o `TMDB_API_TOKEN` en el `.env` local. El proyecto incluye el certificado CA en `storage/certs/cacert.pem`; la ruta se resuelve desde la raíz del proyecto, también si se ejecuta Artisan desde otra carpeta. No hace falta configurar certificados manualmente en PHP ni desactivar la verificación SSL.
-
-La carga automática del catálogo continúa en segundo plano hasta 2040 títulos publicados (20 páginas de 102). Mantén un worker activo con `php artisan queue:work`.
-
-Si las migraciones ya están ejecutadas, se puede ejecutar solo el seeder:
+Para aplicar solo las migraciones, sin ejecutar el seeder:
 
 ```bash
-php artisan db:seed
+php artisan migrate
 ```
 
-Para reiniciar completamente la base de datos local:
+`php artisan migrate` aplica las migraciones pendientes sin borrar los datos existentes. Para reconstruir la base de datos local y volver a ejecutar el seeder:
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-> Este comando elimina todas las tablas y datos existentes. Solo debe utilizarse en desarrollo.
+> **Atención:** `migrate:fresh` elimina todas las tablas y sus datos antes de crearlas de nuevo. Úsalo solo en desarrollo. La importación de títulos requiere credenciales de TMDB.
 
-Las cuentas de demostración han sido eliminadas. Crea usuarios mediante el registro de la aplicación.
+Si Git muestra un error de `dubious ownership`, puedes marcar como seguro el directorio concreto del repositorio:
 
-## Ejecutar la aplicación
+```bash
+git config --global --add safe.directory E:/IA/Projecte-Vibecoding
+```
 
-Para iniciar la web, Vite y el worker de cola necesarios para la importación automática:
+La ruta debe ser la ruta absoluta de la carpeta del repositorio en tu equipo. Este ajuste confía ese repositorio para Git; no indica que todo el dispositivo sea seguro. No lo añadas si Git no muestra ese error.
+
+Para iniciar la aplicación, Laravel, el servidor de Vite y el worker de colas, ejecuta:
 
 ```bash
 composer run start
 ```
 
-Este comando inicia la web, Vite y el worker que procesa los lotes del catálogo en segundo plano. Si se inicia cada servicio por separado, hay que mantener activos `php artisan serve`, `npm run dev` y `php artisan queue:work` en terminales distintas. Los registros de Laravel se guardan en `storage/logs/laravel.log`.
-
-La aplicación estará disponible normalmente en `http://127.0.0.1:8000`.
-
-## Ejecutar los tests
-
-```bash
-php artisan test
-```
-
-Los tests utilizan la base MySQL independiente `cinehub_test`, configurada en `phpunit.xml`. El usuario de MySQL definido en `.env` debe tener permisos sobre esa base.
+Este script inicia el servidor de Laravel, el worker de colas y Vite. Abre `http://127.0.0.1:8000` en el navegador. Si prefieres iniciar solo el servidor de Laravel, ejecuta `php artisan serve` y, en otra terminal, `npm run dev`. Para generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.

@@ -1,7 +1,6 @@
 # Requisitos de autenticación y autorización
 
 ## Alcance
-
 Este documento define los requisitos implementados para el primer punto del trabajo de Adrián:
 
 - Registro de usuarios.
@@ -10,8 +9,6 @@ Este documento define los requisitos implementados para el primer punto del trab
 - Roles `user` y `admin`.
 - Protección de rutas privadas.
 - Protección del panel de administración.
-
-La recuperación de contraseña queda fuera del MVP actual.
 
 ## Actores
 

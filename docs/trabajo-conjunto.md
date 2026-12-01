@@ -26,9 +26,6 @@ La información funcional completa está en `README.md` y la propuesta inicial e
 La opción recomendada es Blade + Livewire y un catálogo propio, porque reduce dependencias y permite terminar una demo funcional con mayor seguridad.
 
 ## Reglas para no pisarse
-
-- Cada programador trabajará en su propia rama.
-- Nadie trabajará directamente sobre `main`.
 - Adrián será responsable de integrar `routes/web.php`.
 - Eric entregará sus rutas y controladores en un pull request separado.
 - No se modificarán migraciones ya compartidas. Los cambios de base de datos se harán mediante nuevas migraciones.
@@ -92,22 +89,4 @@ La opción recomendada es Blade + Livewire y un catálogo propio, porque reduce 
 6. Reseñas.
 7. Listas personales.
 8. Comentarios.
-9. TMDB, recuperación de contraseña y estadísticas.
-
-## Flujo mínimo de Git
-
-```text
-main
-develop
-feature/auth-catalog-admin
-feature/user-interactions
-feature/shared-layout
-```
-
-Antes de fusionar cualquier rama:
-
-- Ejecutar los tests.
-- Revisar las migraciones.
-- Ejecutar el formateador.
-- Revisar que no haya credenciales.
-- Hacer revisión cruzada del pull request.
+9. TMDB y estadísticas.
