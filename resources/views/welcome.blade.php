@@ -20,7 +20,7 @@
             </div>
             <div class="home-hero__actions">
                 @guest
-                    <a href="{{ route('register') }}" class="home-secondary-action" title="Activa listas, valoraciones y filtros avanzados">Crear cuenta</a>
+                    <a href="{{ route('titles.surprise') }}" class="home-secondary-action" title="Elige una película o serie al azar">Sorpréndeme</a>
                 @else
                     <a href="{{ route('titles.surprise') }}" class="home-secondary-action" title="Elige una película o serie al azar">Sorpréndeme</a>
                 @endguest
