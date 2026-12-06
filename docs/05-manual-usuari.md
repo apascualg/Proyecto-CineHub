@@ -1000,9 +1000,9 @@ Pulse **Eliminar** junto a la reseña y confirme la acción.
 
 El selector superior filtra la tabla por estado; pulse **Filtrar** para ver solo las reseñas seleccionadas. En cada fila, cambie el estado y pulse **Guardar** para aprobar, ocultar, rechazar o dejar pendiente esa reseña. Para actuar sobre varias, marque sus casillas, elija el nuevo estado en **Acción para las reseñas seleccionadas** y pulse **Aplicar**. **Eliminar** borra una reseña y solicita confirmación.
 
-### 20.6. Moderación 
+### 20.6. Moderación
 
-![Reset](reseñas.png)
+![Panel de moderación de reseñas con filtro por estado, búsqueda y acciones individuales y masivas](./img/rese%C3%B1a.png)
 
 
 ---
@@ -1035,13 +1035,13 @@ En **Título**, escriba al menos dos caracteres del contenido que busca. En **Ti
 
 ### 21.4. Búsqueda en TMDB
 
-> **Captura — Administrador: buscar en TMDB.** Adjuntar una captura de **Importar contenido** con **Título**, **Tipo** y **Buscar** visibles.
+![Adminañadirtmdb](/docs/img/adminañadirtmdb.png)
 
 En la tabla de resultados, cada botón **Importar** corresponde únicamente al título de esa fila. Confirme el nombre y el año antes de pulsarlo para evitar importar el resultado equivocado; después revise el mensaje de confirmación.
 
 ### 21.5. Resultados de TMDB
 
-> **Captura — Administrador: importar desde TMDB.** Adjuntar una captura con resultados, años y botones **Importar**. Si las credenciales no están configuradas, adjuntar también la captura del error correspondiente.
+![Adminañadirtmdbft](/docs/img/215ft.png)
 
 ---
 
