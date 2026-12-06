@@ -726,10 +726,9 @@ En el panel auténtico, las tarjetas de estadísticas son informativas y muestra
 ### 14.4. Vistas del panel de administración
 
 ![Panel de administración](/docs/img/administracion.png)
+![Panel de administración](/docs/img/administracion2.png)
 
-> **Captura — Usuario normal denegado.** Adjuntar una captura de `/admin` iniciada con una cuenta con rol `user`. Debe mostrarse la página 403 y explicar que el usuario normal no tiene permiso de administración.
 
-> **Captura — Administrador: panel principal.** Adjuntar una captura de `/admin` iniciada con una cuenta con rol `admin`. Deben verse las estadísticas generales, los títulos mejor valorados y los enlaces a todas las gestiones.
 
 ---
 
