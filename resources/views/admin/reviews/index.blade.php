@@ -11,7 +11,12 @@
                 <option value="hidden" @selected($selectedStatus === 'hidden')>Ocultas</option>
                 <option value="rejected" @selected($selectedStatus === 'rejected')>Rechazadas</option>
             </select>
+            <label for="review-search">Buscar reseña</label>
+            <input id="review-search" name="search" type="search" value="{{ $search }}" placeholder="Título, usuario o texto">
             <button type="submit">Filtrar</button>
+            @if ($selectedStatus !== '' || $search !== '')
+                <a class="admin-list-search__clear" href="{{ route('admin.reviews.index') }}">Limpiar</a>
+            @endif
         </form>
         <form id="bulk-review-form" method="POST" action="{{ route('admin.reviews.bulk-status') }}" class="admin-review-filter">
             @csrf
@@ -44,10 +49,10 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6">No hay reseñas.</td></tr>
+                    <tr><td colspan="6">{{ $search !== '' ? 'No se encontraron reseñas.' : 'No hay reseñas.' }}</td></tr>
                 @endforelse
             </tbody>
         </table></div>
-        {{ $reviews->links() }}
+        @include('admin._pagination', ['paginator' => $reviews, 'label' => 'Paginación de reseñas'])
     </section>
 @endsection

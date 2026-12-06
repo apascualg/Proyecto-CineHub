@@ -7,13 +7,28 @@ use App\Http\Requests\Admin\StoreGenreRequest;
 use App\Http\Requests\Admin\UpdateGenreRequest;
 use App\Models\Genre;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class GenreController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.genres.index', ['genres' => Genre::withCount('titles')->orderBy('name')->get()]);
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+
+        return view('admin.genres.index', [
+            'search' => $search,
+            'genres' => Genre::withCount('titles')
+                ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->where('name', 'like', '%' . $search . '%')
+                        ->orWhere('slug', 'like', '%' . $search . '%');
+                }))
+                ->orderBy('name')
+                ->get(),
+        ]);
     }
 
     public function create(): View

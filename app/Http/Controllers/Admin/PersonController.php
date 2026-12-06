@@ -6,13 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StorePersonRequest;
 use App\Models\Person;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PersonController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.people.index', ['people' => Person::withCount('credits')->orderBy('name')->paginate(15)]);
+        $validated = $request->validate([
+            'name' => ['nullable', 'string', 'max:255'],
+        ]);
+        $search = trim($validated['name'] ?? '');
+
+        return view('admin.people.index', [
+            'search' => $search,
+            'people' => Person::withCount('credits')
+                ->when($search !== '', fn ($query) => $query->where('name', 'like', '%' . $search . '%'))
+                ->orderBy('name')
+                ->paginate(15)
+                ->withQueryString(),
+        ]);
     }
 
     public function create(): View

@@ -9,14 +9,30 @@ use App\Models\Credit;
 use App\Models\Person;
 use App\Models\Title;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CreditController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+
         return view('admin.credits.index', [
-            'credits' => Credit::with(['title', 'person'])->orderBy('title_id')->orderBy('billing_order')->paginate(20),
+            'search' => $search,
+            'credits' => Credit::with(['title', 'person'])
+                ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->whereHas('title', fn ($query) => $query->where('title', 'like', '%' . $search . '%'))
+                        ->orWhereHas('person', fn ($query) => $query->where('name', 'like', '%' . $search . '%'))
+                        ->orWhere('character_name', 'like', '%' . $search . '%');
+                }))
+                ->orderBy('title_id')
+                ->orderBy('billing_order')
+                ->paginate(20)
+                ->withQueryString(),
         ]);
     }
 

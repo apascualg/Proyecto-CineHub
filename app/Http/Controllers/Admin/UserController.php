@@ -6,14 +6,30 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.users.index', ['users' => User::withCount(['reviews', 'ratings'])->latest()->paginate(20)]);
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+
+        return view('admin.users.index', [
+            'search' => $search,
+            'users' => User::withCount(['reviews', 'ratings'])
+                ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->where('name', 'like', '%' . $search . '%')
+                        ->orWhere('email', 'like', '%' . $search . '%');
+                }))
+                ->latest()
+                ->paginate(20)
+                ->withQueryString(),
+        ]);
     }
 
     public function edit(User $user): View

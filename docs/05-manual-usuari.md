@@ -793,13 +793,15 @@ En el listado, **Editar** abre el formulario del título. **Publicar** hace que 
 
 ### 15.6. Listado de títulos
 
-> **Captura — Administrador: listado de títulos.** Adjuntar una captura de `/admin/titles` con títulos publicados y en borrador, sus géneros y las acciones **Editar**, **Publicar/Desactivar** y **Eliminar** visibles.
+![Listado de películas y series en administración](./img/admin%20titulos.png)
 
-En el formulario, **Título** y **Slug** identifican el contenido; el slug debe ser único. **Tipo** distingue película y serie, y **Estado** determina si se publica o se guarda como borrador. Complete los datos opcionales que conozca: título original, fecha, duración o temporadas/episodios, enlaces de imágenes y tráiler, plataformas, sinopsis y géneros. Las plataformas se escriben separadas por comas. Marque las casillas de los géneros que correspondan y pulse **Crear título** o **Guardar cambios** para guardar.
+Use **Buscar por título** para localizar películas o series. Si hay varias páginas, use **Anterior** y **Siguiente** para recorrer los resultados.
 
 ### 15.7. Formulario de título
 
 ![Editar](/docs/img/editar.png)
+
+En el formulario, **Título** y **Slug** identifican el contenido; el slug debe ser único. **Tipo** distingue película y serie, y **Estado** determina si se publica o se guarda como borrador. Complete los datos opcionales que conozca: título original, fecha, duración o temporadas/episodios, enlaces de imágenes y tráiler, plataformas, sinopsis y géneros. Las plataformas se escriben separadas por comas. Marque las casillas de los géneros que correspondan y pulse **Crear título** o **Guardar cambios** para guardar.
 
 ---
 
@@ -825,7 +827,9 @@ En el listado, **Nuevo género** abre el formulario; **Editar** permite cambiar 
 
 ### 16.4. Géneros
 
-> **Captura — Administrador: géneros.** Adjuntar una captura del listado y, preferiblemente, una segunda del formulario **Nuevo género** o **Editar género**. Deben verse nombre, slug, número de títulos y acciones.
+![Listado de géneros en administración](./img/admingenero.png)
+
+Puede buscar un género por su nombre o slug.
 
 ---
 
@@ -851,13 +855,15 @@ Pulse **Nueva persona** y complete:
 
 En el listado, el número de créditos indica en cuántos títulos participa cada persona. **Nueva persona** abre el formulario; **Editar** abre sus datos; **Eliminar** solicita confirmar el borrado. En el formulario, **Nombre** identifica a la persona, **Fecha de nacimiento** y **URL de la foto** completan su ficha y **Biografía** permite añadir información. Guarde el formulario para crearla o guardar los cambios.
 
+Use **Buscar persona por nombre** para encontrar rápidamente a alguien en el listado.
+
 ### 17.4. Listado de personas
 
-> **Captura — Administrador: listado de personas.** Adjuntar una captura de `/admin/people` con nombre, fecha de nacimiento, número de créditos y acciones **Editar** y **Eliminar**.
+![EditaPersonasr](/docs/img/personas.png)
 
 ### 17.5. Formulario de persona
 
-> **Captura — Administrador: crear o editar persona.** Adjuntar una captura de **Nueva persona** o **Editar persona** con nombre, fecha de nacimiento, URL de la foto y biografía visibles.
+![EditaPersonass](/docs/img/personasedit.png)
 
 ---
 
@@ -888,6 +894,8 @@ Un crédito vincula una persona con un título y define su papel:
 Use **Editar** para cambiar la relación o sus datos. Use **Eliminar** para borrar el crédito.
 
 En el listado, cada fila relaciona un título con una persona y muestra su función, personaje y orden de aparición. **Nuevo crédito** crea una relación; **Editar** la modifica y **Eliminar** la borra. En el formulario, elija el **Título** y la **Persona**, seleccione el rol (**Actor**, **Director** o **Creator**) y, cuando corresponda, escriba **Personaje** y **Orden**. Guarde para registrar la relación.
+
+En **Buscar por título, persona o personaje** puede introducir cualquiera de esos datos para filtrar los créditos.
 
 ### 18.4. Listado de créditos
 
@@ -932,6 +940,8 @@ Cambiar el rol de una cuenta puede eliminar o conceder acceso al panel de admini
 
 En el listado, **Editar** abre la cuenta seleccionada. En ese formulario, **Rol** permite elegir **Usuario** o **Administrador**; cambiarlo afecta los permisos de esa cuenta. Deje vacíos **Nueva contraseña** y **Confirmar contraseña** si no quiere modificar la contraseña. Si los completa, escriba la misma contraseña en ambos campos y pulse **Guardar cambios** para aplicar las modificaciones.
 
+Busque usuarios por nombre o correo electrónico desde el campo de búsqueda del listado.
+
 ### 19.4. Listado de usuarios
 
 > **Captura — Administrador: listado de usuarios.** Adjuntar una captura de `/admin/users` con cuentas normales y cuentas administradoras, su rol y los contadores de reseñas y valoraciones.
@@ -961,6 +971,8 @@ Seleccione:
 - Rechazadas.
 
 Pulse **Filtrar**.
+
+También puede buscar por título, usuario o texto de la reseña. El campo de búsqueda y el filtro de estado se pueden combinar.
 
 ### 20.3. Aprobar, ocultar o rechazar una reseña
 

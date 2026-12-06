@@ -15,15 +15,24 @@ class ReviewController extends Controller
     {
         $validated = $request->validate([
             'status' => ['nullable', 'in:pending,approved,hidden,rejected'],
+            'search' => ['nullable', 'string', 'max:255'],
         ]);
+        $search = trim($validated['search'] ?? '');
 
         return view('admin.reviews.index', [
             'reviews' => Review::with(['user', 'title'])
                 ->when($validated['status'] ?? null, fn ($query, string $status) => $query->where('status', $status))
+                ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                    $query->whereHas('title', fn ($query) => $query->where('title', 'like', '%' . $search . '%'))
+                        ->orWhereHas('user', fn ($query) => $query->where('name', 'like', '%' . $search . '%'))
+                        ->orWhere('headline', 'like', '%' . $search . '%')
+                        ->orWhere('body', 'like', '%' . $search . '%');
+                }))
                 ->latest()
                 ->paginate(20)
                 ->withQueryString(),
             'selectedStatus' => $validated['status'] ?? '',
+            'search' => $search,
         ]);
     }
 

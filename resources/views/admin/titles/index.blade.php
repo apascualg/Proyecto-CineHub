@@ -9,13 +9,13 @@
                 <a class="admin-button" href="{{ route('admin.titles.create') }}">Nuevo título</a>
             </div>
         </div>
-        <form class="admin-title-search" method="GET" action="{{ route('admin.titles.index') }}">
+        <form class="admin-list-search" method="GET" action="{{ route('admin.titles.index') }}">
             <label for="title-search">Buscar por título</label>
-            <div class="admin-title-search__controls">
+            <div class="admin-list-search__controls">
                 <input id="title-search" name="title" type="search" value="{{ $search }}" placeholder="Escribe el nombre de una película o serie">
                 <button class="admin-button" type="submit">Buscar</button>
                 @if ($search !== '')
-                    <a class="admin-title-search__clear" href="{{ route('admin.titles.index') }}">Limpiar</a>
+                    <a class="admin-list-search__clear" href="{{ route('admin.titles.index') }}">Limpiar</a>
                 @endif
             </div>
         </form>
@@ -57,20 +57,6 @@
                 </tbody>
             </table>
         </div>
-        @if ($titles->hasPages())
-            <nav class="catalog-pagination admin-pagination" aria-label="Paginación de títulos">
-                @if ($titles->onFirstPage())
-                    <span class="catalog-pagination__link catalog-pagination__link--disabled" aria-disabled="true">Anterior</span>
-                @else
-                    <a class="catalog-pagination__link" href="{{ $titles->previousPageUrl() }}" rel="prev">Anterior</a>
-                @endif
-
-                @if ($titles->hasMorePages())
-                    <a class="catalog-pagination__link" href="{{ $titles->nextPageUrl() }}" rel="next">Siguiente</a>
-                @else
-                    <span class="catalog-pagination__link catalog-pagination__link--disabled" aria-disabled="true">Siguiente</span>
-                @endif
-            </nav>
-        @endif
+        @include('admin._pagination', ['paginator' => $titles, 'label' => 'Paginación de títulos'])
     </section>
 @endsection
