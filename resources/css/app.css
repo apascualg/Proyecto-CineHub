@@ -1012,6 +1012,16 @@ select {
     flex: 0 0 1rem;
 }
 
+.admin-pagination .catalog-pagination__link {
+    color: var(--cine-text);
+}
+
+.admin-pagination .catalog-pagination__link--disabled {
+    background: #f1f1ef;
+    color: #4b4b4b;
+    opacity: 1;
+}
+
 .streaming-section {
     margin-top: 1.5rem;
     padding: 1.25rem;
@@ -1821,6 +1831,50 @@ select {
     background: var(--cine-orange-strong);
 }
 
+.admin-page__header .admin-button {
+    color: #161616;
+}
+
+.admin-title-search {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 620px;
+    margin-bottom: 1rem;
+}
+
+.admin-title-search > label {
+    color: var(--cine-gray);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.admin-title-search__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.admin-title-search input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--cine-border);
+    border-radius: 0.45rem;
+    background: #fff;
+    color: var(--cine-text);
+}
+
+.admin-title-search .admin-button {
+    flex: 0 0 auto;
+    color: #161616;
+}
+
+.admin-title-search__clear {
+    color: var(--cine-gray);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .admin-form {
     display: grid;
     gap: 1rem;
@@ -1908,6 +1962,16 @@ select {
 
 .admin-table__actions form {
     display: inline-flex;
+}
+
+.admin-title-actions {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.admin-title-actions form,
+.admin-title-actions button {
+    flex-shrink: 0;
 }
 
 .admin-table__actions button {

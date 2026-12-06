@@ -9,15 +9,26 @@ use App\Support\StreamingProvider;
 use App\Models\Genre;
 use App\Models\Title;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class TitleController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $validated = $request->validate([
+            'title' => ['nullable', 'string', 'max:255'],
+        ]);
+        $search = trim($validated['title'] ?? '');
+
         return view('admin.titles.index', [
-            'titles' => Title::with('genres')->latest()->paginate(15),
+            'search' => $search,
+            'titles' => Title::with('genres')
+                ->when($search !== '', fn ($query) => $query->where('title', 'like', '%' . $search . '%'))
+                ->latest()
+                ->paginate(15)
+                ->withQueryString(),
         ]);
     }
 

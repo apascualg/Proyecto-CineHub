@@ -48,6 +48,20 @@ class AdminCatalogCrudTest extends TestCase
         $this->assertDatabaseMissing('titles', ['id' => $title->id]);
     }
 
+    public function test_admin_can_search_titles_by_title(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        Title::factory()->create(['title' => 'El viaje de Chihiro']);
+        Title::factory()->create(['title' => 'La llegada']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.titles.index', ['title' => 'Chihiro']))
+            ->assertOk()
+            ->assertSee('El viaje de Chihiro')
+            ->assertDontSee('La llegada')
+            ->assertSee('value="Chihiro"', false);
+    }
+
     public function test_title_creation_validates_required_and_allowed_fields(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);

@@ -726,7 +726,9 @@ En el panel auténtico, las tarjetas de estadísticas son informativas y muestra
 ### 14.4. Vistas del panel de administración
 
 ![Panel de administración](/docs/img/administracion.png)
-![Panel de administración](/docs/img/administracion2.png)
+
+
+![Panel de administración2](/docs/img/adminstracion2.png)
 
 
 
@@ -797,7 +799,7 @@ En el formulario, **Título** y **Slug** identifican el contenido; el slug debe 
 
 ### 15.7. Formulario de título
 
-> **Captura — Administrador: crear o editar título.** Adjuntar una captura de **Nuevo título** o **Editar título** con título, slug, tipo, estado, fecha, sinopsis, duración, plataformas y géneros.
+![Editar](/docs/img/editar.png)
 
 ---
 
