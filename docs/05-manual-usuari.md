@@ -273,9 +273,9 @@ Desde cualquier página autenticada:
 
 ### 7.1. Qué muestra la pantalla
 
-En la captura antigua, **Cerrar sesión** es el control señalado en la barra superior. Al pulsarlo, CineHub termina la sesión de la cuenta; para volver a usar las funciones personales, habrá que iniciar sesión de nuevo. Los enlaces **Inicio** y **Perfil** permiten, respectivamente, volver a la página principal y abrir la página de perfil. La cabecera de la imagen ya no coincide con la navegación actual, por lo que habrá que sustituirla por una captura nueva.
+Al pulsar **Cerrar sesión**, CineHub termina la sesión de la cuenta. Para volver a usar las funciones personales, habrá que iniciar sesión de nuevo. La cabecera actual del usuario autenticado muestra los accesos a **Explorar**, **Perfil**, **Mis listas** y **Cerrar sesión**.
 
-![Cierre de sesión](/docs/img/logout.png)
+> **Captura pendiente:** realizar una captura nueva del cierre de sesión con la cabecera actual. La antigua imagen `logout.png` no representa la navegación vigente y se ha retirado de este apartado.
 
 Por seguridad, cierre la sesión antes de abandonar un ordenador compartido.
 
@@ -315,7 +315,7 @@ Al iniciar sesión, el usuario normal ya no ve el aviso y puede utilizar año, p
 
 En el catálogo, escriba una palabra o parte del título y pulse **Buscar**. Elija **Películas** o **Series** en **Tipo**, y un género en **Género**; pulse **Buscar** para aplicar la selección. **Limpiar** elimina los criterios y vuelve a mostrar los resultados sin esos filtros. En el bloque para invitados, **Iniciar sesión** abre el acceso; tras iniciar sesión aparecen los controles **Desde**, **Hasta**, **Puntuación**, **Director** y **Actor**.
 
-> **Captura — Usuario invitado y usuario normal.** Adjuntar una captura pública sin iniciar sesión y una segunda captura autenticada. La primera debe mostrar los filtros básicos y el aviso de registro; la segunda debe mostrar los filtros avanzados disponibles para el usuario normal.
+Las vistas pública y autenticada se muestran en el apartado 8.12.
 
 ### 8.3. Buscar por título
 
@@ -385,13 +385,21 @@ Para documentar esta pantalla, la captura debe enseñar dónde se introduce la b
 
 ### 8.12. Vistas del catálogo
 
-> **Captura — Usuario invitado o normal: catálogo.** Adjuntar una captura pública y otra autenticada. Ambas deben mostrar el buscador, el tipo, el género, la ordenación y varias fichas. La captura pública debe incluir el aviso de filtros avanzados; la autenticada debe mostrar año, puntuación, director y actor.
+![Catálogo público para usuario invitado](/docs/img/filtros1.png)
+
+La captura pública muestra el buscador, los filtros básicos, el aviso de más filtros y el resultado principal.
+
+![Catálogo autenticado con filtros avanzados](/docs/img/filtros2.png)
+
+La captura autenticada añade **Desde**, **Hasta**, **Puntuación**, **Director** y **Actor**, además del buscador, los filtros básicos y la ordenación.
 
 ### 8.13. Catálogo sin resultados
 
 En la vista sin resultados, no se puede abrir ninguna ficha porque no hay tarjetas que seleccionar. Cambie o quite los filtros y vuelva a pulsar **Buscar**; **Limpiar** elimina todos los criterios y facilita empezar de nuevo.
 
-> **Captura — Usuario invitado o normal: sin resultados.** Adjuntar una captura después de aplicar filtros que no coincidan con ningún título. Debe verse **No hemos encontrado títulos con esos filtros**, el botón **Limpiar** y los filtros utilizados.
+![Catálogo sin resultados](/docs/img/catalogo-sin-resultados.png)
+
+La captura muestra el mensaje **No hemos encontrado títulos con esos filtros**, los filtros utilizados y el botón **Limpiar**.
 
 ---
 
@@ -426,7 +434,9 @@ Los usuarios no autenticados pueden consultar los datos publicados y las reseña
 
 En una ficha pública, **Volver al catálogo** regresa a la lista de resultados. La portada y los datos describen el título, mientras que la nota y el número de valoraciones resumen las puntuaciones de los usuarios. El botón **Inicia sesión para valorar** abre el acceso; no envía una valoración por el invitado. Si aparece una plataforma de streaming como botón o insignia, pulsarla abre su servicio oficial cuando existe un enlace; no garantiza que ese título esté disponible allí. Las tarjetas de títulos relacionados abren las fichas de esos títulos.
 
-> **Captura — Usuario invitado: ficha pública.** Adjuntar una captura de una ficha publicada sin iniciar sesión. Deben verse portada, título, sinopsis, año, géneros, nota, plataformas, reparto y reseñas aprobadas. Debe aparecer **Inicia sesión para valorar** y no deben verse controles personales.
+![Ficha pública para usuario invitado](/docs/img/usuario-invitado-ficha.png)
+
+La captura muestra el acceso público sin controles personales de valoración, reseñas o listas.
 
 ### 9.4. Ficha autenticada
 
@@ -442,7 +452,9 @@ Además de la información pública, un usuario registrado puede:
 
 En la ficha autenticada, el selector de puntuación y **Guardar valoración** registran la nota del usuario. El formulario de reseña sirve para publicar una opinión; las reseñas nuevas quedan pendientes de moderación. Los botones de **Mis listas** añaden o quitan el título de las listas indicadas. Para comentar, utilice el campo bajo una reseña; las acciones de edición y eliminación solo aparecen en contenido propio.
 
-> **Captura — Usuario normal: ficha autenticada.** Adjuntar una captura completa de una ficha abierta con rol `user`. Deben verse valoración, reseña, comentarios, Favoritos, Pendientes, Vistos, listas personalizadas, plataformas, reparto y reseñas de la comunidad.
+![Ficha autenticada con valoración, reseña y listas](/docs/img/listaspendientes.png)
+
+La captura muestra el bloque de valoración, el formulario de reseña y las acciones de **Mis listas** para una cuenta con rol `user`. La relación completa con plataformas, reparto y reseñas puede requerir desplazarse dentro de la ficha.
 
 ---
 
@@ -475,13 +487,13 @@ El nombre puede tener hasta 255 caracteres. El email debe ser válido, estar en 
 
 El usuario no puede cambiar su propio rol desde esta pantalla.
 
-En la captura antigua, **Nombre** y **Email** contienen los datos de la cuenta y se pueden editar. Pulse **Guardar cambios** para guardar las modificaciones. Esta imagen solo muestra la zona de datos personales y contiene datos de una cuenta de ejemplo. La pantalla actual también muestra estadísticas e historial; sustituya la imagen por una captura nueva con datos de prueba.
+En la captura actual, **Nombre** y **Email** contienen los datos de la cuenta y se pueden editar. Pulse **Guardar cambios** para guardar las modificaciones. La pantalla también muestra las estadísticas personales y los apartados de valoraciones, reseñas, comentarios y listas.
 
-![Edición del perfil](/docs/img/profile.png)
+![Perfil y datos personales](/docs/img/profile.png)
 
 ### 10.4. Vista del perfil completo
 
-> **Captura — Usuario normal: perfil.** Adjuntar una captura de `/profile` con las cuatro estadísticas, el formulario **Datos personales**, el listado de valoraciones, reseñas, comentarios y listas. Debe verse una cuenta normal y no debe existir ningún campo para cambiar el rol.
+La captura de `/profile` muestra las cuatro estadísticas, el formulario **Datos personales** y los bloques de actividad de la cuenta normal. No contiene ningún campo para modificar el rol.
 
 ---
 
@@ -543,13 +555,17 @@ En **Mis listas**, cada bloque muestra una lista y los títulos guardados en ell
 
 ### 11.7. Vista de Mis listas
 
-> **Captura — Usuario normal: Mis listas.** Adjuntar una captura de `/my-lists` con **Favoritos**, **Pendientes**, **Vistos**, el formulario **Crear lista personalizada** y una lista personalizada con títulos si existe.
+![Mis listas personales](/docs/img/listas.png)
+
+La captura de `/my-lists` muestra las listas generales **Favoritos**, **Pendientes** y **Vistos**, además del formulario **Crear lista personalizada**.
 
 En la captura de la ficha, los botones de las tres listas generales cambian el estado de ese título: **Añadir** lo guarda y **Quitar** lo elimina de la lista. Si el usuario tiene listas personalizadas, el menú permite elegir una; **Añadir** confirma la operación.
 
 ### 11.8. Listas desde la ficha
 
-> **Captura — Usuario normal: listas desde la ficha.** Adjuntar una captura del bloque **Mis listas** dentro de la ficha. Deben verse los botones para añadir o quitar **Favoritos**, **Pendientes** y **Vistos**, y el selector de lista personalizada si existe.
+![Listas desde la ficha del título](/docs/img/listaspendientes.png)
+
+La captura muestra las acciones de **Mis listas** dentro de la ficha. Los botones indican si el título puede añadirse o quitarse de **Favoritos**, **Pendientes** y **Vistos**.
 
 ---
 
@@ -574,7 +590,9 @@ Elija una nota del menú **Tu puntuación** (de 1 a 10) y pulse **Guardar valora
 
 ### 12.2. Panel de valoración
 
-> **Captura — Usuario normal: valoración.** Adjuntar una captura del panel **Valora este título** con el selector del 1 al 10 y el botón **Guardar valoración**. Si ya existe una valoración, debe verse la puntuación seleccionada y el botón **Actualizar valoración**.
+![Panel de valoración del usuario](/docs/img/valora%20titulo.png)
+
+La captura muestra el selector de puntuación del 1 al 10 y el botón **Actualizar valoración** cuando el usuario ya había calificado el título.
 
 ---
 
@@ -634,13 +652,24 @@ En el formulario de reseña, **Título de la reseña** es opcional; **Reseña** 
 
 ### 13.7. Formulario de reseña
 
-> **Captura — Usuario normal: crear reseña.** Adjuntar una captura del formulario **Escribe una reseña** con **Título de la reseña**, **Reseña** y **Publicar reseña**. También puede adjuntarse una segunda captura del mensaje que indica que la reseña está pendiente de moderación.
+El apartado 13 explica que el usuario autenticado puede crear o actualizar una reseña desde **Tu reseña**:
+
+- **Título de la reseña** es opcional y admite hasta 120 caracteres.
+- **Reseña** es obligatorio y debe tener entre 10 y 5000 caracteres.
+- **Actualizar reseña** guarda los cambios y vuelve a dejar la reseña pendiente de moderación.
+- **Eliminar mi reseña** borra la reseña propia después de la confirmación correspondiente.
 
 La lista de reseñas permite leer las opiniones aprobadas. El campo **Añadir comentario** y el botón **Comentar** sirven para responder a una reseña. Los controles **Guardar** y **Eliminar** que aparecen junto a un comentario solo permiten editar o borrar los comentarios de la cuenta que ha iniciado sesión.
 
 ### 13.8. Reseñas y comentarios
 
-> **Captura — Usuario normal: reseñas y comentarios.** Adjuntar una captura de **Reseñas de la comunidad** con una reseña aprobada y el campo **Añadir comentario**. En un comentario propio deben verse los botones **Guardar** y **Eliminar**.
+La captura adjunta muestra el estado de una reseña pendiente, el panel de comentarios y los controles personales disponibles:
+
+- La reseña aparece en **Reseñas de la comunidad** con el nombre del usuario y el estado **Pendiente de moderación**.
+- El usuario puede escribir una respuesta en **Añadir comentario** y pulsar **Comentar**.
+- En los comentarios propios aparecen las acciones **Guardar** y **Eliminar**.
+
+![Reseñas y comentarios](/docs/img/resenas-y-comentarios.png)
 
 ---
 

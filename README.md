@@ -245,6 +245,7 @@ Al abrir inicio o catálogo, CineHub importa títulos automáticamente en lotes 
 ```bash
 php artisan queue:work
 ```
+## Usuarios de ejemplo
 
 | Rol | Email | Contraseña |
 |---|---|---|
@@ -254,4 +255,3 @@ php artisan queue:work
 
 Estos son los usuarios de ejemplo.
 
-test
