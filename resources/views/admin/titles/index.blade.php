@@ -44,7 +44,15 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5">No hay títulos.</td></tr>
+                        <tr>
+                            <td colspan="5">
+                                @if ($search !== '')
+                                    No se encontraron títulos que coincidan con «{{ $search }}».
+                                @else
+                                    No hay títulos.
+                                @endif
+                            </td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
