@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\Review;
+use App\Models\Title;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -59,5 +60,43 @@ class ReviewModerationTest extends TestCase
             ->assertRedirect();
 
         $this->assertDatabaseMissing('reviews', ['id' => $review->id]);
+    }
+
+    public function test_admin_can_filter_reviews_by_status_and_search_together(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $pendingTitle = Title::factory()->create(['title' => 'Filtro objetivo']);
+        $approvedTitle = Title::factory()->create(['title' => 'Otro título']);
+        $pendingReview = Review::factory()->create([
+            'title_id' => $pendingTitle->id,
+            'headline' => 'Reseña pendiente única',
+            'status' => 'pending',
+        ]);
+        $approvedReview = Review::factory()->approved()->create([
+            'title_id' => $pendingTitle->id,
+            'headline' => 'Reseña aprobada única',
+        ]);
+        Review::factory()->create([
+            'title_id' => $approvedTitle->id,
+            'headline' => 'Reseña pendiente de otro título',
+            'status' => 'pending',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.reviews.index', ['status' => 'pending']))
+            ->assertOk()
+            ->assertSee($pendingReview->headline)
+            ->assertDontSee($approvedReview->headline);
+
+        $this->get(route('admin.reviews.index', [
+            'status' => 'approved',
+            'search' => 'Filtro objetivo',
+        ]))
+            ->assertOk()
+            ->assertSee($approvedReview->headline)
+            ->assertDontSee($pendingReview->headline)
+            ->assertDontSee('Reseña pendiente de otro título')
+            ->assertSee('value="approved" selected', false)
+            ->assertSee('value="Filtro objetivo"', false);
     }
 }

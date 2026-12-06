@@ -4,7 +4,7 @@
         <div class="admin-page__header"><h1>Moderación de reseñas</h1></div>
         <form method="GET" action="{{ route('admin.reviews.index') }}" class="admin-review-filter">
             <label for="review-status">Filtrar por estado</label>
-            <select id="review-status" name="status">
+            <select id="review-status" name="status" onchange="this.form.submit()">
                 <option value="">Todas las reseñas</option>
                 <option value="pending" @selected($selectedStatus === 'pending')>Pendientes</option>
                 <option value="approved" @selected($selectedStatus === 'approved')>Publicadas</option>

@@ -899,11 +899,11 @@ En **Buscar por título, persona o personaje** puede introducir cualquiera de es
 
 ### 18.4. Listado de créditos
 
-> **Captura — Administrador: listado de créditos.** Adjuntar una captura de `/admin/credits` con título, persona, rol, personaje y orden visibles.
+![Credito](/docs/img/credito.png)
 
 ### 18.5. Formulario de crédito
 
-> **Captura — Administrador: crear o editar crédito.** Adjuntar una captura de **Nuevo crédito** o **Editar crédito** con los selectores **Título** y **Persona**, el rol, personaje y orden visibles.
+![EditaPersonasss](/docs/img/editcredito.png)
 
 ---
 
@@ -944,13 +944,13 @@ Busque usuarios por nombre o correo electrónico desde el campo de búsqueda del
 
 ### 19.4. Listado de usuarios
 
-> **Captura — Administrador: listado de usuarios.** Adjuntar una captura de `/admin/users` con cuentas normales y cuentas administradoras, su rol y los contadores de reseñas y valoraciones.
+![User](/docs/img/user.png)
 
 En la captura de edición, **Nombre** y **Email** modifican los datos de la cuenta; **Rol** cambia sus permisos. Los campos de contraseña son opcionales, pero si se usa uno hay que completar también la confirmación. **Guardar cambios** aplica los cambios al usuario editado, que puede ser otra cuenta de administrador.
 
 ### 19.5. Edición de usuario
 
-> **Captura — Administrador: asignar roles.** Adjuntar una captura de **Editar usuario** con nombre, email, rol, nueva contraseña y confirmación. Debe verse claramente la opción **Usuario** o **Administrador** y explicarse que un administrador puede asignar ambos roles.
+![User editr](/docs/img/useredit.png)
 
 ---
 
@@ -1000,15 +1000,10 @@ Pulse **Eliminar** junto a la reseña y confirme la acción.
 
 El selector superior filtra la tabla por estado; pulse **Filtrar** para ver solo las reseñas seleccionadas. En cada fila, cambie el estado y pulse **Guardar** para aprobar, ocultar, rechazar o dejar pendiente esa reseña. Para actuar sobre varias, marque sus casillas, elija el nuevo estado en **Acción para las reseñas seleccionadas** y pulse **Aplicar**. **Eliminar** borra una reseña y solicita confirmación.
 
-### 20.6. Moderación individual
+### 20.6. Moderación 
 
-> **Captura — Administrador: moderar reseñas.** Adjuntar una captura de `/admin/reviews` con reseñas pendientes, aprobadas, ocultas o rechazadas y las acciones disponibles visibles.
+![Reset](reseñas.png)
 
-La captura de moderación masiva debe mostrar las casillas marcadas, el estado elegido en el selector y **Aplicar**. La selección indica a qué reseñas se aplicará el cambio; revise las casillas antes de confirmar.
-
-### 20.7. Moderación masiva
-
-> **Captura — Administrador: moderación masiva.** Adjuntar una captura con el filtro por estado, varias casillas seleccionadas y el selector y botón **Aplicar**.
 
 ---
 
