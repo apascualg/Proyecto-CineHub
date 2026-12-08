@@ -46,42 +46,42 @@ Eric será responsable de la interfaz compartida y de las funciones que los usua
 
 - Se completó la prueba de integración de las funciones de usuario.
 - La suite completa, las rutas, las vistas Blade y la compilación frontend están validadas.
-- Queda pendiente únicamente la integración final del equipo y la entrega del proyecto.
+- Las rutas de usuario están integradas en `routes/web.php` y el proyecto se considera entregado.
 
 ## Tareas
 
 ### 1. Interfaz común
 
-- Crear el layout principal.
-- Crear la navegación.
-- Crear componentes reutilizables.
-- Añadir mensajes de validación, éxito y error.
-- Preparar una interfaz responsive con Blade o Blade + Livewire.
+- Crear el layout principal. **Completado.**
+- Crear la navegación. **Completado.**
+- Crear componentes reutilizables. **Completado.**
+- Añadir mensajes de validación, éxito y error. **Completado.**
+- Preparar una interfaz responsive con Blade o Blade + Livewire. **Completado con Blade.**
 
 ### 2. Valoraciones
 
-- Permitir puntuar contenidos del 1 al 10.
-- Permitir actualizar la valoración existente.
-- Mostrar la media y el número de valoraciones.
-- Validar que un usuario no pueda crear duplicados.
+- Permitir puntuar contenidos del 1 al 10. **Completado.**
+- Permitir actualizar la valoración existente. **Completado.**
+- Mostrar la media y el número de valoraciones. **Completado.**
+- Validar que un usuario no pueda crear duplicados. **Completado.**
 
 ### 3. Reseñas
 
-- Crear reseñas con título opcional y texto.
-- Permitir editar y eliminar las propias reseñas.
-- Mostrar las reseñas aprobadas en la ficha del contenido.
-- Mostrar el estado de moderación cuando corresponda.
+- Crear reseñas con título opcional y texto. **Completado.**
+- Permitir editar y eliminar las propias reseñas. **Completado.**
+- Mostrar las reseñas aprobadas en la ficha del contenido. **Completado.**
+- Mostrar el estado de moderación cuando corresponda. **Completado.**
 
 ### 4. Comentarios
 
-- Crear comentarios sobre reseñas.
-- Mostrar los comentarios.
-- Permitir eliminar los propios comentarios.
+- Crear comentarios sobre reseñas. **Completado.**
+- Mostrar los comentarios. **Completado.**
+- Permitir editar y eliminar los propios comentarios. **Completado.**
 
 ### 5. Listas personales
 
 - Implementar favoritos, pendientes y vistos. **Completado.**
-- Permitir listas personalizadas si el tiempo lo permite.
+- Permitir listas personalizadas. **Completado.**
 - Evitar que un contenido aparezca duplicado en una misma lista. **Completado.**
 - Permitir consultar y modificar las listas del usuario. **Completado.**
 
@@ -100,7 +100,7 @@ Eric será responsable de la interfaz compartida y de las funciones que los usua
 - `resources/views/user/`
 - Tests de las funciones de usuario.
 
-Eric debe entregar a Adrián las rutas necesarias para integrarlas en `routes/web.php`; no debe reorganizar las rutas del catálogo o administración.
+Las rutas de usuario de Eric están integradas en `routes/web.php` junto con las rutas del catálogo y de administración.
 
 ## No debe modificar sin coordinación
 

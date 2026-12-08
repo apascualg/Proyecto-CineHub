@@ -63,8 +63,9 @@ php artisan test
 ### Seeders y datos de prueba
 
 - Las pruebas utilizan factories y datos creados durante cada caso.
-- `DatabaseSeeder` ejecuta únicamente el seeder de catálogo TMDB.
-- Los datos artificiales de demostración ya no se cargan automáticamente.
+- `DatabaseSeeder` ejecuta `UsersSeeder` y `TmdbCatalogSeeder`.
+- `UsersSeeder` crea tres cuentas locales de ejemplo; `TmdbCatalogSeeder` importa o actualiza títulos cuando TMDB está configurado.
+- No se generan títulos ni interacciones artificiales de demostración.
 - Un usuario puede crear y eliminar comentarios propios sobre reseñas visibles.
 - Un usuario no puede comentar reseñas pendientes de otra persona ni borrar comentarios ajenos.
 - Un administrador puede consultar, aprobar, ocultar y eliminar reseñas.

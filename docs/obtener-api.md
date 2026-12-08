@@ -32,7 +32,7 @@ php artisan config:clear
 php artisan db:seed
 ```
 
-La importación solo se realiza al ejecutar los seeders. TMDB es opcional: CineHub también puede ejecutarse sin credenciales y utilizar sus datos locales de demostración.
+La importación solo se realiza al ejecutar los seeders. TMDB es opcional: sin credenciales, `TmdbCatalogSeeder` no carga títulos; `UsersSeeder` sí crea las cuentas locales de ejemplo. Para navegar por un catálogo, configura TMDB o añade títulos a la base de datos.
 
 ## Seguridad y uso
 

@@ -1,6 +1,6 @@
 ## Guía de instalación
 ### Requisitos previos
-- [API de TMDB](./docs/obtener-api.md)
+- API de TMDB (opcional): [guía de configuración](./obtener-api.md)
 - PHP 8.3 o superior, con las extensiones `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `session`, `tokenizer`, `xml` y `pdo_mysql`.
 - Node.js `^20.19.0` o `>=22.12.0`.
 - MySQL en ejecución.
@@ -66,7 +66,7 @@ php artisan migrate:fresh --seed
 Si Git muestra un error de `dubious ownership`, puedes marcar como seguro el directorio concreto del repositorio:
 
 ```bash
-git config --global --add safe.directory E:/IA/Projecte-Vibecoding
+git config --global --add safe.directory "D:/ruta/al/repositorio"
 ```
 
 La ruta debe ser la ruta absoluta de la carpeta del repositorio en tu equipo. Este ajuste confía ese repositorio para Git; no indica que todo el dispositivo sea seguro. No lo añadas si Git no muestra ese error.

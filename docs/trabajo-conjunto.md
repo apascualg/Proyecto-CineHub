@@ -1,92 +1,37 @@
 # Trabajo conjunto
 
-## Resumen del estado actual
+## Estado final del proyecto
 
-CineHub está en una fase inicial de desarrollo:
+CineHub está implementado como aplicación Laravel con Blade y MySQL, preparada para ejecutarse y demostrarse en local. El proyecto no requiere un despliegue en Internet.
 
-- Laravel está configurado.
-- Las migraciones y los modelos principales ya existen.
-- Las relaciones básicas del dominio están creadas.
-- Solo existe la ruta inicial y la vista de bienvenida de Laravel.
-- No hay autenticación, catálogo funcional, panel de administración ni funcionalidades de usuario.
-- Solo existen tests de ejemplo.
-- El seeder solo crea un usuario de prueba.
+La aplicación incluye:
 
-La información funcional completa está en `README.md` y la propuesta inicial en `docs/01-proposta.md`.
+- Registro, inicio y cierre de sesión, perfiles y roles de usuario y administrador.
+- Catálogo público de películas y series con búsqueda, filtros, paginación y fichas individuales.
+- Panel de administración con gestión de títulos, géneros, personas, créditos y usuarios.
+- Importación progresiva del catálogo desde TMDB cuando se configuran sus credenciales.
+- Valoraciones, reseñas con moderación, comentarios y listas personales y personalizadas.
+- Estadísticas básicas y funcionalidades de catálogo como «Sorpréndeme».
 
-## Decisiones que deben tomar juntos
+## Responsabilidades e integración
 
-1. MySQL utlilizamos.
-2. Elegimos Blade puro.
-3. Es obligatorio desplegar la aplicacion mediante url.
-4. Definir los nombres definitivos de las rutas.
-5. Confirmar el alcance mínimo para la presentación.
-6. Decidir si la importación desde TMDB queda fuera del MVP.
+- **Adrián:** autenticación, roles, catálogo, administración, datos iniciales e integración con TMDB.
+- **Eric:** interfaz, ficha e interacciones de usuario, valoraciones, reseñas, comentarios, listas y perfil.
+- **Trabajo conjunto:** integración de rutas, validación de permisos, pruebas y documentación.
 
-La opción recomendada es Blade + Livewire y un catálogo propio, porque reduce dependencias y permite terminar una demo funcional con mayor seguridad.
+Las rutas de ambas partes están integradas en `routes/web.php`.
 
-## Reglas para no pisarse
-- Adrián será responsable de integrar `routes/web.php`.
-- Eric entregará sus rutas y controladores en un pull request separado.
-- No se modificarán migraciones ya compartidas. Los cambios de base de datos se harán mediante nuevas migraciones.
-- El layout global será responsabilidad de Eric.
-- El catálogo y el panel de administración serán responsabilidad de Adrián.
-- Los cambios de documentación general se harán en esta carpeta y se coordinarán antes de integrarlos.
-- Cada pull request tendrá una única finalidad y deberá incluir sus tests.
+## Verificación y documentación
 
-## Orden de ejecución
+La última ejecución documentada de la suite completa fue de **86 tests y 356 assertions**, el 1 de diciembre de 2026. El informe y los comandos para repetirla están en `docs/06-proves.md`.
 
-### Fase 1: base común
+La documentación del proyecto incluye:
 
-1. Confirmar decisiones técnicas.
-2. Configurar autenticación.
-3. Ejecutar y verificar las migraciones.
-4. Crear un usuario administrador y usuarios de prueba.
-5. Definir rutas, permisos y datos que compartirán ambos.
+- `README.md`: descripción, requisitos e instalación.
+- `docs/04-installacio.md`: configuración del entorno local.
+- `docs/05-manual-usuari.md`: uso de la aplicación.
+- `docs/06-proves.md`: pruebas y resultado documentado.
+- `docs/registre-ia.md`: cinco registros de Eric, cinco de Adrián y un cierre común.
+- `CHANGELOG.md`: resumen de cambios.
 
-### Fase 2: trabajo paralelo
-
-**Adrián**
-
-- Autenticación y roles.
-- Catálogo público.
-- Panel de administración.
-- Factories y seeders del catálogo.
-
-**Eric**
-
-- Layout y componentes.
-- Valoraciones.
-- Reseñas y comentarios.
-- Listas personales.
-- Perfil del usuario.
-
-### Fase 3: integración
-
-1. Integrar las rutas.
-2. Mostrar valoraciones y reseñas en la ficha del catálogo.
-3. Añadir botones para las listas personales.
-4. Verificar permisos de usuario y administrador.
-5. Ejecutar todos los tests.
-
-### Fase 4: entrega
-
-- Completar `docs/02-requisits.md` a `docs/06-proves.md`.
-- Actualizar `README.md` con instalación, uso, autores, herramientas de IA, capturas y URL.
-- Completar `docs/registre-ia.md` con al menos 15 entradas significativas.
-- Actualizar `CHANGELOG.md`.
-- Preparar datos de demostración.
-- Comprobar que no hay contraseñas ni claves API en el repositorio.
-- Preparar el despliegue si finalmente es obligatorio.
-
-## Prioridad del MVP
-
-1. Autenticación.
-2. Catálogo con búsqueda.
-3. Ficha de película o serie.
-4. Panel de administración.
-5. Valoraciones.
-6. Reseñas.
-7. Listas personales.
-8. Comentarios.
-9. TMDB y estadísticas.
+Las credenciales de TMDB y demás secretos se configuran localmente en `.env`; no deben guardarse en el repositorio.

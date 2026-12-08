@@ -26,3 +26,8 @@
 - Añadidas listas personalizadas, estadísticas personales y el botón «Sorpréndeme».
 - Añadidos filtros de estado para la moderación de reseñas.
 - La suite completa queda en 40 tests superados.
+
+## [Unreleased]
+- Completados el catálogo público con filtros y paginación, la administración y la importación progresiva desde TMDB.
+- Integradas las funcionalidades de usuario, incluidos comentarios, listas personalizadas y perfil.
+- La última ejecución documentada de la suite completa superó 86 tests con 356 assertions.

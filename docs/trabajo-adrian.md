@@ -12,45 +12,46 @@ Adrián será responsable del backend del catálogo, la autenticación y el pane
 
 - Las migraciones principales ya existen en `database/migrations/`.
 - Los modelos Eloquent principales ya existen en `app/Models/`.
-- La autenticación y los roles ya están implementados.
-- Los controladores de autenticación y perfil ya están implementados.
-- No hay rutas de catálogo ni de administración.
-- No hay CRUD de películas, series, géneros ni personas.
-- Los seeders de usuarios, catálogo y datos de interacción ya están implementados.
+- La autenticación, los roles y los controladores de perfil ya están implementados.
+- Las rutas públicas del catálogo y las rutas protegidas de administración están integradas en `routes/web.php`.
+- El catálogo, sus filtros y paginación, y el CRUD administrativo de títulos, géneros, personas y créditos están implementados.
+- La administración incluye la gestión de usuarios, la moderación de reseñas y la importación desde TMDB.
+- Las factories, los seeders y las pruebas del catálogo y de administración están implementados.
 
 ## Tareas
 
 ### 1. Autenticación y permisos
 
-- Implementar registro, inicio y cierre de sesión.
-- Implementar el perfil básico del usuario.
-- Configurar los roles `user` y `admin`.
-- Proteger el panel de administración con middleware o policies.
-- Crear usuarios de prueba, incluido un administrador.
+- Implementar registro, inicio y cierre de sesión. **Completado.**
+- Implementar el perfil básico del usuario. **Completado.**
+- Configurar los roles `user` y `admin`. **Completado.**
+- Proteger el panel de administración con middleware o policies. **Completado.**
+- Crear usuarios de prueba, incluido un administrador. **Completado.**
 
 ### 2. Catálogo público
 
-- Crear el listado de películas y series.
-- Crear la ficha individual de cada contenido.
-- Implementar búsqueda por título.
-- Implementar filtros por tipo, género y año.
-- Añadir paginación.
-- Mostrar géneros, personas, créditos y datos principales.
+- Crear el listado de películas y series. **Completado.**
+- Crear la ficha individual de cada contenido. **Completado.**
+- Implementar búsqueda por título. **Completado.**
+- Implementar filtros por tipo, género, año, puntuación, director y actor. **Completado.**
+- Añadir paginación. **Completado.**
+- Mostrar géneros, personas, créditos y datos principales. **Completado.**
 
 ### 3. Panel de administración
 
-- Crear, editar y eliminar películas y series.
-- Activar o desactivar contenidos.
-- Gestionar géneros.
-- Gestionar personas y créditos.
-- Validar todos los formularios administrativos.
+- Crear, editar y eliminar películas y series. **Completado.**
+- Activar o desactivar contenidos. **Completado.**
+- Gestionar géneros. **Completado.**
+- Gestionar personas y créditos. **Completado.**
+- Gestionar usuarios y moderar reseñas. **Completado.**
+- Validar los formularios administrativos. **Completado.**
 
 ### 4. Datos y pruebas
 
-- Crear factories y seeders para el catálogo.
-- Mantener los modelos y relaciones del dominio.
-- Crear Form Requests y policies cuando sean necesarios.
-- Crear tests del catálogo, autenticación y administración.
+- Crear factories y seeders para el catálogo. **Completado.**
+- Mantener los modelos y relaciones del dominio. **Completado.**
+- Crear Form Requests y policies cuando sean necesarios. **Completado.**
+- Crear tests del catálogo, autenticación y administración. **Completado.**
 
 ## Archivos y carpetas bajo su responsabilidad
 
@@ -62,7 +63,7 @@ Adrián será responsable del backend del catálogo, la autenticación y el pane
 - `database/seeders/`
 - Vistas específicas del catálogo y del panel de administración.
 
-Adrián será el responsable de integrar las rutas en `routes/web.php`, coordinándose con Eric para añadir las rutas de usuario.
+Adrián integró las rutas del catálogo y la administración en `routes/web.php`, coordinándose con Eric para incluir también las rutas de usuario.
 
 ## No debe modificar sin coordinación
 

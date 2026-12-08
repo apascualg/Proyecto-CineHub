@@ -162,15 +162,15 @@ Al pulsar **Crear cuenta**:
 
 **Qué muestra la pantalla de inicio:** la cabecera permite moverse por CineHub. El logotipo **CineHub** vuelve a esta página. **Explorar** abre el catálogo público; **Iniciar sesión** abre el formulario para entrar con una cuenta existente; **Registrarse** y el botón **Crear cuenta** abren el formulario para crear una cuenta nueva. El panel **Ventajas de iniciar sesión** resume las funciones que se desbloquean al registrarse: listas personales, valoraciones y reseñas, y filtros avanzados. **Explorar catálogo** lleva al catálogo sin necesidad de crear una cuenta. En **Últimos títulos**, cada tarjeta de película o serie abre su ficha pública; **Ver todo** abre el catálogo completo. Más abajo, la página también puede mostrar **Mejor valorados**.
 
-![Página de inicio para el usuario invitado](/docs/img/usuario-invitado-inicio.png)
+![Página de inicio para el usuario invitado](./img/inicio-usuario-invitado.png)
 
 **Qué muestra el catálogo público:** el botón **Sorpréndeme** abre un título publicado elegido al azar. En **Buscar por título**, escriba el nombre completo o una parte y pulse **Buscar**. El filtro **Tipo** permite elegir todos los títulos, solo películas o solo series; **Género** limita los resultados al género seleccionado. Después de elegir un tipo o género, pulse **Buscar** para aplicar esos filtros. Pulse **Limpiar** para quitarlos. **Ordenar** cambia el orden de los resultados y aplica el cambio automáticamente. El texto sobre los resultados indica cuántos se muestran y cuántos hay en total; los botones de números, **Anterior** y **Siguiente** sirven para cambiar de página. Pulse una tarjeta para abrir la ficha del título. El recuadro **Más filtros** explica qué filtros y funciones adicionales se desbloquean al iniciar sesión; su botón **Iniciar sesión** abre el formulario de acceso.
 
-![Catálogo público para el usuario invitado](/docs/img/usuario-invitado-catalogo.png)
+![Catálogo público para el usuario invitado](./img/usuario-invitado-catalogo.png)
 
 **Qué muestra la ficha pública:** **Volver al catálogo** regresa a los resultados. La portada, el título, el tipo, el año, los géneros, la duración o temporadas, y la sinopsis describen la película o serie. La puntuación y el número de valoraciones resumen las notas de los usuarios; **Inicia sesión para valorar** lleva al formulario de acceso, ya que el invitado no puede enviar una nota. En **Plataformas de streaming**, pulse el nombre o logotipo de una plataforma para abrir su sitio oficial en otra pestaña cuando el enlace esté disponible. Ese enlace lleva al servicio de streaming, pero no garantiza que el título esté disponible en la región ni que esté incluido en una suscripción. **Reparto y equipo** muestra intérpretes y personajes. Desplácese hacia abajo para consultar los títulos relacionados; pulse una tarjeta relacionada para abrir su ficha.
 
-![Ficha pública para el usuario invitado](/docs/img/usuario-invitado-ficha.png)
+![Ficha pública para el usuario invitado](./img/usuario-invitado-ficha.png)
 
 ---
 
@@ -192,7 +192,7 @@ Introduzca:
 
 En la cabecera, el logotipo **CineHub** vuelve a la página de inicio, **Explorar** abre el catálogo público, **Iniciar sesión** lleva al acceso de una cuenta existente y **Registrarse** abre este mismo formulario. En **Nombre** se escribe el nombre que aparecerá asociado a la cuenta. En **Email** se introduce una dirección válida; no se puede registrar una dirección que ya esté asociada a otra cuenta. En **Contraseña** se crea la clave de acceso, que debe tener al menos 8 caracteres, y en **Repetir contraseña** se vuelve a escribir para comprobar que ambas coinciden. Pulse **Registrarse** para enviar el formulario. Si los datos son válidos, se crea una cuenta normal y la sesión se inicia automáticamente. Si ya tiene cuenta, el enlace **Inicia sesión** abre el formulario de acceso.
 
-![Formulario de registro](/docs/img/register.png)
+![Formulario de registro](./img/register.png)
 
 ### 5.3. Crear la cuenta
 
@@ -233,27 +233,26 @@ Si el email o la contraseña son incorrectos, aparecerá el mensaje **Las creden
 
 ### 6.3. Pantalla de inicio de sesión
 
-La captura muestra la página `/login` actual, con los campos **Email** y **Contraseña** vacíos, la casilla **Recordarme**, el botón **Entrar** y los enlaces para recuperar la contraseña o registrarse. La cabecera también permite volver a **Explorar**. No se muestran credenciales personales.
+La página `/login` muestra los campos **Email** y **Contraseña**, la casilla **Recordarme**, el botón **Entrar** y los enlaces para recuperar la contraseña o registrarse. La cabecera también permite volver a **Explorar**. No se deben incluir credenciales personales en una captura.
 
-![Formulario actual de inicio de sesión](/docs/img/login.png)
+![Formulario de inicio de sesión](./img/login.png)
 
 ---
 
 ### 6.4. Recuperar contraseña
 
-Si olvida la contraseña, pulse **¿Has olvidado tu contraseña?** en `/login` e introduzca su email. La aplicación debería enviar un enlace para crear una nueva contraseña, pero la configuración actual usa `MAIL_MAILER=log`, así que no envía correos reales. Para completar la recuperación habría que configurar un servicio de correo como SMTP.
+Si olvida la contraseña, pulse **¿Has olvidado tu contraseña?** en `/login` e introduzca su email. La aplicación tiene implementado el flujo de recuperación. La configuración de ejemplo usa `MAIL_MAILER=log`: en ese modo, el mensaje con el enlace se escribe en los logs de Laravel en lugar de enviarse a una dirección real. Para enviar correos a los usuarios, configure un servicio de correo, por ejemplo SMTP.
 ### Solicitar el enlace 
 
 1. Abra el inicio de sesión.
 2. Pulse **¿Has olvidado tu contraseña?**.
 3. Introduzca el email asociado a la cuenta.
 4. Pulse **Enviar enlace**.
+5. Si la aplicación usa `MAIL_MAILER=log`, abra el log de Laravel y siga el enlace incluido en el mensaje. Si usa un servicio de correo configurado, abra el enlace recibido por email.
 
-Cuando haya un servicio de correo real configurado, la aplicación enviará un enlace seguro para restablecer la contraseña. El enlace deberá abrirse desde el mensaje recibido.
+### Establecer una contraseña nueva
 
-### Establecer una contraseña nueva (no funcional)
-
-Cuando disponga de un enlace válido, abra la página de restablecimiento y:
+Abra el enlace de restablecimiento y:
 
 1. Compruebe que aparece el email correcto.
 2. Introduzca la nueva contraseña.
@@ -275,7 +274,9 @@ Desde cualquier página autenticada:
 
 Al pulsar **Cerrar sesión**, CineHub termina la sesión de la cuenta. Para volver a usar las funciones personales, habrá que iniciar sesión de nuevo. La cabecera actual del usuario autenticado muestra los accesos a **Explorar**, **Perfil**, **Mis listas** y **Cerrar sesión**.
 
-> **Captura pendiente:** realizar una captura nueva del cierre de sesión con la cabecera actual. La antigua imagen `logout.png` no representa la navegación vigente y se ha retirado de este apartado.
+La captura muestra dónde está el botón **Cerrar sesión** en la cabecera autenticada. Al pulsarlo, la sesión termina y se abre la pantalla de inicio de sesión.
+
+![Botón Cerrar sesión en la cabecera autenticada](./img/logout.png)
 
 Por seguridad, cierre la sesión antes de abandonar un ordenador compartido.
 
@@ -298,7 +299,7 @@ Al pulsar una portada se abre su ficha pública. Los usuarios invitados pueden c
 
 En esta pantalla, el botón **Crear cuenta** abre el registro; **Explorar catálogo** y **Ver todo** llevan al catálogo público. Las tarjetas de **Últimos títulos** se pueden pulsar para abrir la ficha del título. El panel enumera las ventajas que se obtienen al iniciar sesión.
 
-![Página de inicio para usuario invitado](/docs/img/usuario-invitado-inicio.png)
+![Página de inicio para usuario invitado](./img/inicio-usuario-invitado.png)
 
 ### 8.2. Abrir el catálogo
 
@@ -385,11 +386,11 @@ Para documentar esta pantalla, la captura debe enseñar dónde se introduce la b
 
 ### 8.12. Vistas del catálogo
 
-![Catálogo público para usuario invitado](/docs/img/filtros1.png)
+![Catálogo público para usuario invitado](./img/filtros1.png)
 
 La captura pública muestra el buscador, los filtros básicos, el aviso de más filtros y el resultado principal.
 
-![Catálogo autenticado con filtros avanzados](/docs/img/filtros2.png)
+![Catálogo autenticado con filtros avanzados](./img/filtros2.png)
 
 La captura autenticada añade **Desde**, **Hasta**, **Puntuación**, **Director** y **Actor**, además del buscador, los filtros básicos y la ordenación.
 
@@ -397,7 +398,7 @@ La captura autenticada añade **Desde**, **Hasta**, **Puntuación**, **Director*
 
 En la vista sin resultados, no se puede abrir ninguna ficha porque no hay tarjetas que seleccionar. Cambie o quite los filtros y vuelva a pulsar **Buscar**; **Limpiar** elimina todos los criterios y facilita empezar de nuevo.
 
-![Catálogo sin resultados](/docs/img/catalogo-sin-resultados.png)
+![Catálogo sin resultados](./img/catalogo-sin-resultados.png)
 
 La captura muestra el mensaje **No hemos encontrado títulos con esos filtros**, los filtros utilizados y el botón **Limpiar**.
 
@@ -434,7 +435,7 @@ Los usuarios no autenticados pueden consultar los datos publicados y las reseña
 
 En una ficha pública, **Volver al catálogo** regresa a la lista de resultados. La portada y los datos describen el título, mientras que la nota y el número de valoraciones resumen las puntuaciones de los usuarios. El botón **Inicia sesión para valorar** abre el acceso; no envía una valoración por el invitado. Si aparece una plataforma de streaming como botón o insignia, pulsarla abre su servicio oficial cuando existe un enlace; no garantiza que ese título esté disponible allí. Las tarjetas de títulos relacionados abren las fichas de esos títulos.
 
-![Ficha pública para usuario invitado](/docs/img/usuario-invitado-ficha.png)
+![Ficha pública para usuario invitado](./img/usuario-invitado-ficha.png)
 
 La captura muestra el acceso público sin controles personales de valoración, reseñas o listas.
 
@@ -452,7 +453,7 @@ Además de la información pública, un usuario registrado puede:
 
 En la ficha autenticada, el selector de puntuación y **Guardar valoración** registran la nota del usuario. El formulario de reseña sirve para publicar una opinión; las reseñas nuevas quedan pendientes de moderación. Los botones de **Mis listas** añaden o quitan el título de las listas indicadas. Para comentar, utilice el campo bajo una reseña; las acciones de edición y eliminación solo aparecen en contenido propio.
 
-![Ficha autenticada con valoración, reseña y listas](/docs/img/listaspendientes.png)
+![Ficha autenticada con valoración, reseña y listas](./img/listaspendientes.png)
 
 La captura muestra el bloque de valoración, el formulario de reseña y las acciones de **Mis listas** para una cuenta con rol `user`. La relación completa con plataformas, reparto y reseñas puede requerir desplazarse dentro de la ficha.
 
@@ -489,7 +490,7 @@ El usuario no puede cambiar su propio rol desde esta pantalla.
 
 En la captura actual, **Nombre** y **Email** contienen los datos de la cuenta y se pueden editar. Pulse **Guardar cambios** para guardar las modificaciones. La pantalla también muestra las estadísticas personales y los apartados de valoraciones, reseñas, comentarios y listas.
 
-![Perfil y datos personales](/docs/img/profile.png)
+![Perfil y datos personales](./img/profile.png)
 
 ### 10.4. Vista del perfil completo
 
@@ -555,7 +556,7 @@ En **Mis listas**, cada bloque muestra una lista y los títulos guardados en ell
 
 ### 11.7. Vista de Mis listas
 
-![Mis listas personales](/docs/img/listas.png)
+![Mis listas personales](./img/listas.png)
 
 La captura de `/my-lists` muestra las listas generales **Favoritos**, **Pendientes** y **Vistos**, además del formulario **Crear lista personalizada**.
 
@@ -563,7 +564,7 @@ En la captura de la ficha, los botones de las tres listas generales cambian el e
 
 ### 11.8. Listas desde la ficha
 
-![Listas desde la ficha del título](/docs/img/listaspendientes.png)
+![Listas desde la ficha del título](./img/listaspendientes.png)
 
 La captura muestra las acciones de **Mis listas** dentro de la ficha. Los botones indican si el título puede añadirse o quitarse de **Favoritos**, **Pendientes** y **Vistos**.
 
@@ -590,7 +591,7 @@ Elija una nota del menú **Tu puntuación** (de 1 a 10) y pulse **Guardar valora
 
 ### 12.2. Panel de valoración
 
-![Panel de valoración del usuario](/docs/img/valora%20titulo.png)
+![Panel de valoración del usuario](./img/valora%20titulo.png)
 
 La captura muestra el selector de puntuación del 1 al 10 y el botón **Actualizar valoración** cuando el usuario ya había calificado el título.
 
@@ -669,7 +670,7 @@ La captura adjunta muestra el estado de una reseña pendiente, el panel de comen
 - El usuario puede escribir una respuesta en **Añadir comentario** y pulsar **Comentar**.
 - En los comentarios propios aparecen las acciones **Guardar** y **Eliminar**.
 
-![Reseñas y comentarios](/docs/img/resenas-y-comentarios.png)
+![Reseñas y comentarios](./img/resenas-y-comentarios.png)
 
 ---
 
@@ -692,7 +693,7 @@ La imagen siguiente es antigua y muestra el mensaje genérico del servidor, no e
 
 ### 14.2. Acceso denegado
 
-![Acceso denegado](/docs/img/403forbidden.png)
+![Acceso denegado](./img/403forbidden.png)
 
 ### 14.3. Contenido del panel
 
@@ -719,16 +720,13 @@ También muestra los títulos mejor valorados y enlaces rápidos a:
 - Moderar reseñas.
 - Importar desde TMDB.
 
-En la captura adjunta, el enlace **Administración** está señalado en la cabecera; al pulsarlo se abre el panel administrativo. Sin embargo, la imagen muestra la página **Explorar** de una cuenta administradora, no el panel con las estadísticas y los accesos de gestión. Para ilustrar este apartado correctamente, hace falta una captura tomada en `/admin`.
+La captura siguiente muestra el panel real de `/admin`, con sus estadísticas y accesos de gestión.
 
 En el panel auténtico, las tarjetas de estadísticas son informativas y muestran recuentos, no son botones. Los enlaces **Gestionar títulos**, **Gestionar géneros**, **Gestionar personas**, **Gestionar créditos** y **Gestionar usuarios** abren sus respectivos listados; **Moderar reseñas** abre la cola de moderación y **Importar desde TMDB** abre la búsqueda externa. Los títulos mejor valorados enlazan a sus fichas.
 
 ### 14.4. Vistas del panel de administración
 
-![Panel de administración](/docs/img/administracion.png)
-
-
-![Panel de administración2](/docs/img/adminstracion2.png)
+![Panel de administración](./img/adminstracion2.png)
 
 
 
@@ -799,7 +797,7 @@ Use **Buscar por título** para localizar películas o series. Si hay varias pá
 
 ### 15.7. Formulario de título
 
-![Editar](/docs/img/editar.png)
+![Editar](./img/editar.png)
 
 En el formulario, **Título** y **Slug** identifican el contenido; el slug debe ser único. **Tipo** distingue película y serie, y **Estado** determina si se publica o se guarda como borrador. Complete los datos opcionales que conozca: título original, fecha, duración o temporadas/episodios, enlaces de imágenes y tráiler, plataformas, sinopsis y géneros. Las plataformas se escriben separadas por comas. Marque las casillas de los géneros que correspondan y pulse **Crear título** o **Guardar cambios** para guardar.
 
@@ -859,11 +857,11 @@ Use **Buscar persona por nombre** para encontrar rápidamente a alguien en el li
 
 ### 17.4. Listado de personas
 
-![EditaPersonasr](/docs/img/personas.png)
+![EditaPersonasr](./img/personas.png)
 
 ### 17.5. Formulario de persona
 
-![EditaPersonass](/docs/img/personasedit.png)
+![EditaPersonass](./img/personasedit.png)
 
 ---
 
@@ -899,11 +897,11 @@ En **Buscar por título, persona o personaje** puede introducir cualquiera de es
 
 ### 18.4. Listado de créditos
 
-![Credito](/docs/img/credito.png)
+![Credito](./img/credito.png)
 
 ### 18.5. Formulario de crédito
 
-![EditaPersonasss](/docs/img/editcredito.png)
+![EditaPersonasss](./img/editcredito.png)
 
 ---
 
@@ -944,13 +942,13 @@ Busque usuarios por nombre o correo electrónico desde el campo de búsqueda del
 
 ### 19.4. Listado de usuarios
 
-![User](/docs/img/user.png)
+![User](./img/user.png)
 
 En la captura de edición, **Nombre** y **Email** modifican los datos de la cuenta; **Rol** cambia sus permisos. Los campos de contraseña son opcionales, pero si se usa uno hay que completar también la confirmación. **Guardar cambios** aplica los cambios al usuario editado, que puede ser otra cuenta de administrador.
 
 ### 19.5. Edición de usuario
 
-![User editr](/docs/img/useredit.png)
+![User editr](./img/useredit.png)
 
 ---
 
@@ -1035,13 +1033,13 @@ En **Título**, escriba al menos dos caracteres del contenido que busca. En **Ti
 
 ### 21.4. Búsqueda en TMDB
 
-![Adminañadirtmdb](/docs/img/adminañadirtmdb.png)
+![Adminañadirtmdb](./img/adminañadirtmdb.png)
 
 En la tabla de resultados, cada botón **Importar** corresponde únicamente al título de esa fila. Confirme el nombre y el año antes de pulsarlo para evitar importar el resultado equivocado; después revise el mensaje de confirmación.
 
 ### 21.5. Resultados de TMDB
 
-![Adminañadirtmdbft](/docs/img/215ft.png)
+![Adminañadirtmdbft](./img/215ft.png)
 
 ---
 

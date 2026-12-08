@@ -86,4 +86,4 @@ Las factories de `database/factories/` permiten generar datos coherentes para pr
 - Comentarios.
 - Relaciones entre títulos y géneros.
 
-El `DatabaseSeeder` ejecuta únicamente `TmdbCatalogSeeder`. Este seeder obtiene películas y series desde TMDB y utiliza operaciones idempotentes para actualizar el catálogo sin duplicar títulos.
+El `DatabaseSeeder` ejecuta `UsersSeeder` y `TmdbCatalogSeeder`. El primero crea tres usuarios locales de ejemplo. El segundo importa o actualiza el catálogo desde TMDB cuando hay credenciales configuradas; sin ellas, no se cargan títulos de demostración.
