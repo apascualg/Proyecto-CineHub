@@ -1,35 +1,88 @@
 # CineHub
 
-## Guía de instalación
+## Descripció
 
-### Requisitos previos
-- API de TMDB (opcional): [guía de configuración](./docs/obtener-api.md)
-- PHP 8.3 o superior, con las extensiones `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `session`, `tokenizer`, `xml` y `pdo_mysql`.
-- Node.js `^20.19.0` o `>=22.12.0`.
-- MySQL en ejecución.
+CineHub és una aplicació web per explorar i gestionar un catàleg de pel·lícules i sèries. Cada títol disposa d'una fitxa amb informació com la sinopsi, els gèneres, el repartiment, les valoracions i les plataformes de reproducció disponibles.
 
-### Instalar y configurar
+Els visitants poden consultar el catàleg públic, cercar títols i aplicar filtres. En crear un compte, poden puntuar pel·lícules i sèries, escriure ressenyes i comentaris, editar el perfil i organitzar els títols en llistes personals. Les ressenyes passen per moderació abans de mostrar-se públicament.
 
-Desde la carpeta raíz del proyecto, instala las dependencias de PHP y JavaScript:
+El personal administrador pot gestionar el catàleg, els gèneres, les persones, els crèdits i els usuaris, a més de moderar les ressenyes. Els títols es poden afegir des del panell o importar opcionalment des de TMDB. CineHub s'executa i es presenta en local; no ofereix funcions d'intel·ligència artificial als usuaris.
+
+| Dada | Informació |
+|---|---|
+| Desplegament | No hi ha cap URL pública: l'aplicació s'executa i es presenta en local. |
+| Tecnologies | Laravel 13, PHP 8.3 o superior, Blade, MySQL, Vite, Tailwind CSS 4 i Node.js. |
+| Eines d'IA | GitHub Copilot s'ha utilitzat com a eina d'assistència durant el desenvolupament i la documentació. CineHub no ofereix funcions d'IA als usuaris. |
+| Autors | Adrián i Eric. |
+
+## Captures
+
+| Inici públic | Catàleg autenticat | Administració |
+|---|---|---|
+| ![Inici públic de CineHub](./docs/img/inicio-usuario-invitado.png) | ![Catàleg autenticat amb filtres](./docs/img/filtros2.png) | ![Panell d'administració](./docs/img/adminstracion2.png) |
+
+El [manual d'usuari](./docs/05-manual-usuari.md) inclou instruccions i captures per als diferents rols.
+
+## Funcionalitats principals
+
+- Catàleg públic de pel·lícules i sèries amb cerca, filtres i paginació.
+- Fitxes de títols amb informació, crèdits i plataformes de reproducció disponibles.
+- Comptes d'usuari, perfil, valoracions, ressenyes moderables, comentaris i llistes personals.
+- Panell d'administració per gestionar el catàleg i moderar ressenyes.
+- Importació opcional de dades des de TMDB.
+
+## Documentació
+
+- [Proposta inicial](./docs/01-proposta.md)
+- [Requisits i criteris d'acceptació](./docs/02-requisits.md)
+- [Disseny tècnic, diagrama ER i rutes](./docs/03-disseny.md)
+- [Instal·lació local](./docs/04-installacio.md)
+- [Manual d'usuari](./docs/05-manual-usuari.md)
+- [Proves i resultats](./docs/06-proves.md)
+- [Registre d'ús d'IA](./docs/registre-ia.md)
+- [Configuració de TMDB](./docs/obtener-api.md)
+- [Registre de versions](./CHANGELOG.md)
+
+## Instal·lació ràpida
+
+### Requisits
+
+- PHP 8.3 o superior, Composer i les extensions `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `pdo_mysql`, `session`, `tokenizer` i `xml`.
+- Node.js `^20.19.0` o `>=22.12.0` i npm.
+- MySQL en execució.
+- Credencials de TMDB només si vols importar-ne el catàleg.
+
+### Preparació
+
+Obre un terminal i situa't a la carpeta on vulguis que es creï `Proyecto-CineHub` (per exemple, la carpeta on deses els teus projectes). Executa-hi aquestes ordres:
+
+```bash
+git clone https://github.com/apascualg/Proyecto-CineHub.git
+cd Proyecto-CineHub
+```
+
+No cal crear abans un projecte Laravel ni una carpeta `Proyecto-CineHub`: el repositori ja conté l'aplicació i `git clone` crea la carpeta del projecte.
+
+Instal·la les dependències:
 
 ```bash
 composer install
 npm install
 ```
 
-Crea el archivo de entorno. En PowerShell:
+Crea el fitxer `.env`. A PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-En macOS o Linux:
+A macOS o Linux:
 
 ```bash
 cp .env.example .env
 ```
 
-Crea una base de datos MySQL llamada `cinehub` y configura en `.env` sus credenciales:
+Crea una base de dades MySQL anomenada `cinehub` i configura les credencials a `.env`:
 
 ```dotenv
 DB_CONNECTION=mysql
@@ -40,217 +93,42 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Genera la clave, crea las tablas y ejecuta el seeder. Si configuras credenciales de TMDB en `.env`, este importa títulos desde TMDB:
+Genera la clau de l'aplicació i prepara la base de dades:
 
 ```bash
 php artisan key:generate
 php artisan migrate --seed
-# La importación desde TMDB puede tardar unos minutos.
 ```
 
-Para aplicar solo las migraciones, sin ejecutar el seeder:
+TMDB és opcional. Si configures `TMDB_API_KEY` o `TMDB_API_TOKEN`, el seeder pot importar títols. Consulta la [guia de configuració de TMDB](./docs/obtener-api.md).
 
-```bash
-php artisan migrate
-```
+### Execució
 
-`php artisan migrate` aplica las migraciones pendientes sin borrar los datos existentes. Para reconstruir la base de datos local y volver a ejecutar el seeder:
-
-```bash
-php artisan migrate:fresh --seed
-```
-
-> **Atención:** `migrate:fresh` elimina todas las tablas y sus datos antes de crearlas de nuevo. Úsalo solo en desarrollo. La importación de títulos requiere credenciales de TMDB.
-
-Si Git muestra un error de `dubious ownership`, puedes marcar como seguro el directorio concreto del repositorio:
-
-```bash
-git config --global --add safe.directory "D:/ruta/al/repositorio"
-```
-
-La ruta debe ser la ruta absoluta de la carpeta del repositorio en tu equipo. Este ajuste confía ese repositorio para Git; no indica que todo el dispositivo sea seguro. No lo añadas si Git no muestra ese error.
-
-Para iniciar la aplicación, Laravel, el servidor de Vite y el worker de colas, ejecuta:
+Inicia Laravel, Vite i el worker de la cua amb:
 
 ```bash
 composer run start
 ```
 
-Este script inicia el servidor de Laravel, el worker de colas y Vite. Abre `http://127.0.0.1:8000` en el navegador. Si prefieres iniciar solo el servidor de Laravel, ejecuta `php artisan serve` y, en otra terminal, `npm run dev`. Para generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.
+Obre `http://127.0.0.1:8000` al navegador. Per compilar els recursos frontend per a producció, executa `npm run build`.
 
-## 1. Descripción del proyecto
-
-**CineHub** es una aplicación web inspirada en Filmaffinity e IMDb para consultar películas y series, valorar contenidos y organizar una biblioteca personal.
-
-La aplicación permite a los usuarios descubrir información sobre películas y series, consultar sus fichas, escribir reseñas, puntuar contenidos y crear listas personales. No ofrece funciones de recomendación ni ninguna otra función de inteligencia artificial para el usuario final.
-
-
-El proyecto no requiere despliegue en Internet. La aplicación se ejecuta y se demuestra en un entorno local durante la presentación.
-
-## 2. Objetivos
-
-### Objetivo general
-
-Desarrollar una aplicación web funcional para gestionar y valorar un catálogo de películas y series utilizando Laravel como backend, una base de datos relacional y GitHub como plataforma de control de versiones.
-
-### Objetivos específicos
-
-- Implementar una aplicación con arquitectura organizada y mantenible.
-- Crear un catálogo de películas y series.
-- Permitir la búsqueda y filtrado de contenidos.
-- Implementar autenticación de usuarios.
-- Permitir valoraciones y reseñas.
-- Permitir la creación de listas personales.
-- Crear un panel de administración básico.
-- Aplicar validaciones y permisos.
-- Utilizar migraciones, seeders, factories y tests de Laravel.
-- Mantener las credenciales fuera del repositorio.
-- Documentar la instalación, configuración y uso del proyecto.
-
-## 3. Funcionalidades de la aplicación
-
-### 3.1 Usuarios
-
-- Registro de usuario.
-- Inicio de sesión.
-- Cierre de sesión.
-- Recuperación de contraseña.
-- Edición del perfil.
-- Consulta de las reseñas y valoraciones realizadas.
-
-### 3.2 Catálogo
-
-Cada contenido puede ser una película o una serie.
-
-La ficha de cada título muestra:
-
-- Título.
-- Título original.
-- Tipo: película o serie.
-- Sinopsis.
-- Año de estreno.
-- Duración en películas; temporadas, episodios y duración por episodio en series, cuando esos datos están disponibles.
-- Puntuación media, que combina las valoraciones de usuarios y la nota de TMDB cuando existe.
-- Póster.
-- Géneros.
-- Reparto y equipo de dirección o creación en la ficha pública.
-- Plataformas de streaming disponibles.
-- Hasta seis títulos relacionados en las fichas pública y autenticada.
-
-La ficha para usuarios autenticados también permite valorar el título, escribir reseñas y comentarios, y gestionarlo en listas personales. Los títulos relacionados aparecen debajo de las reseñas.
-
-### 3.3 Búsqueda y filtros
-
-Todos los visitantes pueden buscar por título y filtrar por tipo y género. Los usuarios autenticados también pueden filtrar por:
-
-- Año de estreno.
-- Puntuación media.
-- Director.
-- Actor.
-
-Los resultados se muestran paginados para evitar cargar todo el catálogo en una única petición.
-
-### 3.4 Valoraciones
-
-Los usuarios autenticados pueden puntuar una película o serie con una puntuación de 1 a 10.
-
-Reglas:
-
-- Un usuario solo tiene una valoración activa por contenido.
-- Si vuelve a valorar el mismo contenido, se actualiza la valoración anterior.
-- La puntuación media combina las valoraciones de usuarios y, cuando existe, la nota de TMDB.
-- Las valoraciones pertenecen a usuarios y contenidos válidos.
-
-### 3.5 Reseñas y comentarios
-
-Los usuarios autenticados pueden escribir reseñas sobre películas y series.
-
-Cada reseña tiene:
-
-- Título opcional.
-- Texto.
-- Fecha de publicación.
-- Fecha de modificación.
-- Estado de moderación.
-
-Los usuarios pueden editar o eliminar sus propias reseñas y comentar reseñas aprobadas o propias. También pueden editar y eliminar sus propios comentarios. Las reseñas nuevas pasan a moderación; el administrador puede aprobarlas, ocultarlas o eliminarlas.
-
-### 3.6 Listas personales
-
-Cada usuario puede organizar contenidos mediante listas como:
-
-- Favoritos.
-- Pendientes de ver.
-- Vistos.
-
-Para evitar duplicados, un mismo contenido no aparece más de una vez en la misma lista del mismo usuario.
-
-El usuario también puede crear listas personalizadas, por ejemplo, “Películas para el verano” o “Series pendientes”.
-
-### 3.7 Panel de administración
-
-El administrador puede:
-
-- Crear películas y series.
-- Editar contenidos.
-- Eliminar o desactivar contenidos.
-- Gestionar géneros.
-- Gestionar personas del reparto.
-- Consultar usuarios.
-- Moderar reseñas.
-- Revisar estadísticas básicas del catálogo.
-
-El acceso al panel está protegido mediante roles y middleware de autorización.
-
-## 4. Funciones que no incluye el proyecto
-
-Para mantener claramente definido el alcance, CineHub no incluye:
-
-- Recomendaciones generadas por inteligencia artificial.
-- Chatbot.
-- Búsqueda semántica.
-- Resúmenes generados automáticamente.
-- Clasificación automática de películas.
-- Análisis automático de sentimientos.
-- Funciones de IA visibles para los usuarios.
-- Despliegue obligatorio en Internet.
-
-## Fuente de datos del catálogo
-
-CineHub permite importar el catálogo desde TMDB cuando se configuran credenciales. Para ello, utiliza una clave v3 (`TMDB_API_KEY`) o un token de lectura v4 (`TMDB_API_TOKEN`) en `.env`. La integración con TMDB es opcional y no constituye una función de inteligencia artificial.
-
-El archivo `.env` está incluido en `.gitignore`; el repositorio solo contiene `.env.example`. No incluyas credenciales reales en commits, issues ni documentación pública. Consulta la [guía para obtener una API de TMDB](./docs/obtener-api.md).
-
-## Importación de catálogo
-
-La aplicación puede importar el catálogo desde TMDB. Después de configurar MySQL y las credenciales de TMDB, ejecutar:
+Per executar les proves, prepara a MySQL una base de dades anomenada `cinehub_test` i executa:
 
 ```bash
-php artisan migrate --seed
+php artisan test
 ```
 
-Si las migraciones ya están ejecutadas:
+> **Atenció:** `php artisan migrate:fresh --seed` elimina totes les taules i les seves dades abans de tornar-les a crear. Fes-lo servir només en una base de dades de desenvolupament.
 
-```bash
-php artisan db:seed
-```
+## Usuaris de mostra
 
-Si `TMDB_API_KEY` o
-`TMDB_API_TOKEN` están configurados en `.env`, también se importa el catálogo
-de películas y series desde TMDB.
+Després d'executar `php artisan migrate --seed`, pots iniciar sessió amb aquests comptes:
 
-Al abrir inicio o catálogo, CineHub importa títulos automáticamente en lotes de 102 hasta alcanzar un máximo de 2040. La importación se ejecuta en segundo plano. Mantén un worker de cola activo:
-
-```bash
-php artisan queue:work
-```
-## Usuarios de ejemplo
-
-| Rol | Email | Contraseña |
+| Rol | Correu electrònic | Contrasenya |
 |---|---|---|
 | Administrador | `admin@cinehub.test` | `password` |
 | Administrador root | `root@cinehub.test` | `root` |
-| Usuario | `user@cinehub.test` | `password` |
+| Usuari | `user@cinehub.test` | `password` |
 
-Estos son los usuarios de ejemplo.
+Aquests comptes són només per a demostracions locals. No els utilitzis en un entorn públic o de producció.
 

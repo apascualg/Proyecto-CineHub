@@ -1,411 +1,411 @@
 # CineHub
 
-## 1. Descripción del proyecto
+## 1. Descripció del projecte
 
-**CineHub** será una aplicación web inspirada en Filmaffinity e IMDb para consultar películas y series, valorar contenidos y organizar una biblioteca personal.
+**CineHub** serà una aplicació web inspirada en Filmaffinity i IMDb per consultar pel·lícules i sèries, valorar continguts i organitzar una biblioteca personal.
 
-La aplicación permitirá a los usuarios descubrir información sobre películas y series, consultar sus fichas, escribir reseñas, puntuar contenidos y crear listas personales. No tendrá funciones de recomendación ni ninguna otra función de inteligencia artificial para el usuario final.
+L'aplicació permetrà als usuaris descobrir informació sobre pel·lícules i sèries, consultar-ne les fitxes, escriure ressenyes, puntuar continguts i crear llistes personals. No tindrà funcions de recomanació ni cap altra funció d'intel·ligència artificial per a l'usuari final.
 
-La inteligencia artificial se utilizará únicamente como herramienta de apoyo durante el desarrollo del proyecto, por ejemplo, para ayudar a generar código, proponer tests, revisar errores y redactar documentación.
+La intel·ligència artificial s'utilitzarà únicament com a eina de suport durant el desenvolupament del projecte, per exemple, per ajudar a generar codi, proposar proves, revisar errors i redactar documentació.
 
-El proyecto no requiere despliegue en Internet. La aplicación se ejecutará y se demostrará en un entorno local durante la presentación.
+El projecte no requereix desplegament a Internet. L'aplicació s'executarà i es demostrarà en un entorn local durant la presentació.
 
-## 2. Objetivos
+## 2. Objectius
 
-### Objetivo general
+### Objectiu general
 
-Desarrollar una aplicación web funcional para gestionar y valorar un catálogo de películas y series utilizando Laravel como backend, una base de datos relacional y GitHub como plataforma de control de versiones.
+Desenvolupar una aplicació web funcional per gestionar i valorar un catàleg de pel·lícules i sèries utilitzant Laravel com a backend, una base de dades relacional i GitHub com a plataforma de control de versions.
 
-### Objetivos específicos
+### Objectius específics
 
-- Implementar una aplicación con arquitectura organizada y mantenible.
-- Crear un catálogo de películas y series.
-- Permitir la búsqueda y filtrado de contenidos.
-- Implementar autenticación de usuarios.
-- Permitir valoraciones y reseñas.
-- Permitir la creación de listas personales.
-- Crear un panel de administración básico.
-- Aplicar validaciones y permisos.
-- Utilizar migraciones, seeders, factories y tests de Laravel.
-- Mantener las credenciales fuera del repositorio.
-- Documentar la instalación, configuración y uso del proyecto.
+- Implementar una aplicació amb una arquitectura organitzada i fàcil de mantenir.
+- Crear un catàleg de pel·lícules i sèries.
+- Permetre la cerca i el filtratge de continguts.
+- Implementar l'autenticació d'usuaris.
+- Permetre valoracions i ressenyes.
+- Permetre la creació de llistes personals.
+- Crear un panell d'administració bàsic.
+- Aplicar validacions i permisos.
+- Utilitzar migracions, seeders, factories i proves de Laravel.
+- Mantenir les credencials fora del repositori.
+- Documentar la instal·lació, la configuració i l'ús del projecte.
 
-## 3. Requisitos tecnológicos
+## 3. Requisits tecnològics
 
 ### Backend
 
 - Laravel.
-- PHP compatible con la versión elegida de Laravel.
-- Laravel Eloquent ORM.
-- Laravel Migrations.
-- Laravel Seeders y Factories.
-- Laravel Sanctum si se expone una API autenticada.
+- PHP compatible amb la versió de Laravel escollida.
+- ORM Eloquent de Laravel.
+- Migracions de Laravel.
+- Seeders i factories de Laravel.
+- Laravel Sanctum si s'exposa una API autenticada.
 
 ### Frontend
 
-El frontend será libre. Se propone una de estas opciones:
+El frontend serà de lliure elecció. Es proposa una d'aquestes opcions:
 
-- Blade + Livewire, para reducir la complejidad y mantener todo dentro de Laravel.
-- Vue + Inertia.js, para una interfaz más dinámica.
+- Blade + Livewire, per reduir la complexitat i mantenir-ho tot dins de Laravel.
+- Vue + Inertia.js, per obtenir una interfície més dinàmica.
 
-La opción recomendada para este proyecto es **Blade + Livewire**, porque permite desarrollar una aplicación completa con Laravel sin tener que mantener un frontend y un backend completamente separados.
+L'opció recomanada per a aquest projecte és **Blade + Livewire**, perquè permet desenvolupar una aplicació completa amb Laravel sense haver de mantenir un frontend i un backend completament separats.
 
-### Base de datos
+### Base de dades
 
-Se utilizará una base de datos relacional. Las opciones válidas son:
+S'utilitzarà una base de dades relacional. Les opcions vàlides són:
 
 - MySQL.
 - PostgreSQL.
 - SQLite.
 
-Para el desarrollo local se recomienda **SQLite** por su sencillez. También se puede utilizar MySQL si se desea demostrar una configuración más cercana a un entorno profesional.
+Per al desenvolupament local es recomana **SQLite** per la seva senzillesa. També es pot utilitzar MySQL si es vol demostrar una configuració més propera a un entorn professional.
 
-### Control de versiones
+### Control de versions
 
-El proyecto utilizará obligatoriamente GitHub para:
+El projecte utilitzarà GitHub obligatòriament per a:
 
-- Alojar el código fuente.
-- Gestionar ramas.
-- Registrar cambios mediante commits.
+- Allotjar el codi font.
+- Gestionar branques.
+- Registrar els canvis mitjançant commits.
 - Crear issues.
-- Organizar el trabajo.
-- Revisar cambios mediante pull requests.
-- Ejecutar comprobaciones automáticas con GitHub Actions.
+- Organitzar la feina.
+- Revisar els canvis mitjançant pull requests.
+- Executar comprovacions automàtiques amb GitHub Actions.
 
-## 4. Funcionalidades de la aplicación
+## 4. Funcionalitats de l'aplicació
 
-### 4.1 Usuarios
+### 4.1 Usuaris
 
-- Registro de usuario.
-- Inicio de sesión.
-- Cierre de sesión.
-- Recuperación de contraseña, si se desea incluir.
-- Edición del perfil.
-- Consulta de las reseñas y valoraciones realizadas.
+- Registre d'usuari.
+- Inici de sessió.
+- Tancament de sessió.
+- Recuperació de contrasenya, si es vol incloure.
+- Edició del perfil.
+- Consulta de les ressenyes i valoracions realitzades.
 
-### 4.2 Catálogo
+### 4.2 Catàleg
 
-Cada contenido podrá ser una película o una serie.
+Cada contingut podrà ser una pel·lícula o una sèrie.
 
-La ficha de un contenido podrá mostrar:
+La fitxa d'un contingut podrà mostrar:
 
-- Título.
-- Título original.
-- Tipo: película o serie.
-- Sinopsis.
-- Fecha de estreno.
-- Duración o número de temporadas.
-- Puntuación media de los usuarios.
-- Póster.
-- Imagen de portada.
-- Tráiler, si existe.
-- Géneros.
+- Títol.
+- Títol original.
+- Tipus: pel·lícula o sèrie.
+- Sinopsi.
+- Data d'estrena.
+- Durada o nombre de temporades.
+- Puntuació mitjana dels usuaris.
+- Pòster.
+- Imatge de portada.
+- Tràiler, si n'hi ha.
+- Gèneres.
 - Director o creador.
-- Reparto principal.
-- Reseñas de los usuarios.
+- Repartiment principal.
+- Ressenyes dels usuaris.
 
-### 4.3 Búsqueda y filtros
+### 4.3 Cerca i filtres
 
-Los usuarios podrán buscar contenidos por título y aplicar filtros por:
+Els usuaris podran cercar continguts per títol i aplicar filtres per:
 
-- Tipo de contenido.
-- Género.
-- Año de estreno.
-- Puntuación media.
-- Estado de publicación.
+- Tipus de contingut.
+- Gènere.
+- Any d'estrena.
+- Puntuació mitjana.
+- Estat de publicació.
 
-Los resultados se mostrarán paginados para evitar cargar todo el catálogo en una única petición.
+Els resultats es mostraran paginats per evitar carregar tot el catàleg en una única petició.
 
-### 4.4 Valoraciones
+### 4.4 Valoracions
 
-Los usuarios autenticados podrán puntuar una película o serie con una puntuación de 1 a 10.
+Els usuaris autenticats podran puntuar una pel·lícula o una sèrie amb una puntuació de l'1 al 10.
 
-Reglas:
+Regles:
 
-- Un usuario solo tendrá una valoración activa por contenido.
-- Si vuelve a valorar el mismo contenido, se actualizará la valoración anterior.
-- La puntuación media se calculará a partir de las valoraciones existentes.
-- Las valoraciones deberán pertenecer a usuarios y contenidos válidos.
+- Un usuari només tindrà una valoració activa per contingut.
+- Si torna a valorar el mateix contingut, s'actualitzarà la valoració anterior.
+- La puntuació mitjana es calcularà a partir de les valoracions existents.
+- Les valoracions hauran de pertànyer a usuaris i continguts vàlids.
 
-### 4.5 Reseñas y comentarios
+### 4.5 Ressenyes i comentaris
 
-Los usuarios autenticados podrán escribir una reseña sobre una película o serie.
+Els usuaris autenticats podran escriure una ressenya sobre una pel·lícula o una sèrie.
 
-La reseña tendrá:
+La ressenya tindrà:
 
-- Título opcional.
-- Texto.
-- Fecha de publicación.
-- Fecha de modificación.
-- Estado de moderación.
+- Títol opcional.
+- Text.
+- Data de publicació.
+- Data de modificació.
+- Estat de moderació.
 
-El usuario podrá editar o eliminar sus propias reseñas. El administrador podrá ocultar o eliminar reseñas que incumplan las normas de la aplicación.
+L'usuari podrà editar o eliminar les seves pròpies ressenyes. L'administrador podrà ocultar o eliminar ressenyes que incompleixin les normes de l'aplicació.
 
-### 4.6 Listas personales
+### 4.6 Llistes personals
 
-Cada usuario podrá organizar contenidos mediante listas como:
+Cada usuari podrà organitzar continguts mitjançant llistes com ara:
 
-- Favoritos.
-- Pendientes de ver.
+- Preferits.
+- Pendents de veure.
 - Vistos.
 
-Para evitar duplicados, un mismo contenido no podrá aparecer dos veces en la misma lista del mismo usuario.
+Per evitar duplicats, un mateix contingut no podrà aparèixer dues vegades a la mateixa llista del mateix usuari.
 
-También se podrá permitir que el usuario cree listas personalizadas, por ejemplo, “Películas para el verano” o “Series pendientes”.
+També es podrà permetre que l'usuari creï llistes personalitzades, per exemple, «Pel·lícules per a l'estiu» o «Sèries pendents».
 
-### 4.7 Panel de administración
+### 4.7 Panell d'administració
 
-El administrador podrá:
+L'administrador podrà:
 
-- Crear películas y series.
-- Editar contenidos.
-- Eliminar o desactivar contenidos.
-- Gestionar géneros.
-- Gestionar personas del reparto.
-- Consultar usuarios.
-- Moderar reseñas.
-- Revisar estadísticas básicas del catálogo.
+- Crear pel·lícules i sèries.
+- Editar continguts.
+- Eliminar o desactivar continguts.
+- Gestionar gèneres.
+- Gestionar persones del repartiment.
+- Consultar usuaris.
+- Moderar ressenyes.
+- Revisar estadístiques bàsiques del catàleg.
 
-El acceso al panel se protegerá mediante roles y middleware de autorización.
+L'accés al panell es protegirà mitjançant rols i middleware d'autorització.
 
-## 5. Funciones que no tendrá el proyecto
+## 5. Funcions que no tindrà el projecte
 
-Para mantener claramente definido el alcance, CineHub no incluirá:
+Per mantenir l'abast ben definit, CineHub no inclourà:
 
-- Recomendaciones generadas por inteligencia artificial.
-- Chatbot.
-- Búsqueda semántica.
-- Resúmenes generados automáticamente.
-- Clasificación automática de películas.
-- Análisis automático de sentimientos.
-- Funciones de IA visibles para los usuarios.
-- Despliegue obligatorio en Internet.
+- Recomanacions generades per intel·ligència artificial.
+- Xatbot.
+- Cerca semàntica.
+- Resums generats automàticament.
+- Classificació automàtica de pel·lícules.
+- Anàlisi automàtica de sentiments.
+- Funcions d'IA visibles per als usuaris.
+- Desplegament obligatori a Internet.
 
-La inteligencia artificial solo se empleará durante el desarrollo como herramienta de asistencia.
+La intel·ligència artificial només s'utilitzarà durant el desenvolupament com a eina d'assistència.
 
-## 6. Fuente de datos del catálogo
+## 6. Font de dades del catàleg
 
-Se pueden utilizar dos estrategias:
+Es poden utilitzar dues estratègies:
 
-### Opción A: catálogo propio
+### Opció A: catàleg propi
 
-El administrador introducirá las películas, series, géneros y personas desde el panel de administración. Esta opción no necesita ninguna API externa y simplifica la gestión de credenciales.
+L'administrador introduirà les pel·lícules, les sèries, els gèneres i les persones des del panell d'administració. Aquesta opció no necessita cap API externa i simplifica la gestió de credencials.
 
-### Opción B: importación desde TMDB
+### Opció B: importació des de TMDB
 
-Se podrá utilizar la API de TMDB para importar datos cinematográficos. En ese caso:
+Es podrà utilitzar l'API de TMDB per importar dades cinematogràfiques. En aquest cas:
 
-- La clave se guardará en el archivo `.env`.
-- El archivo `.env` se incluirá en `.gitignore`.
-- El repositorio solo tendrá un archivo `.env.example`.
-- Nunca se incluirá una clave real en commits, issues o documentación pública.
+- La clau es desarà al fitxer `.env`.
+- El fitxer `.env` s'inclourà a `.gitignore`.
+- El repositori només tindrà un fitxer `.env.example`.
+- No s'inclourà mai una clau real en commits, issues o documentació pública.
 
-La integración con TMDB será opcional y no constituye una función de inteligencia artificial.
+La integració amb TMDB serà opcional i no constituirà una funció d'intel·ligència artificial.
 
-## 7. Diseño de la base de datos
+## 7. Disseny de la base de dades
 
-Se propone utilizar una tabla común llamada `titles` para representar películas y series. El campo `type` indicará si el contenido es una película o una serie.
+Es proposa utilitzar una taula comuna anomenada `titles` per representar pel·lícules i sèries. El camp `type` indicarà si el contingut és una pel·lícula o una sèrie.
 
-Este diseño evita duplicar tablas y permite que las valoraciones, reseñas, listas y géneros funcionen de la misma manera para ambos tipos de contenido.
+Aquest disseny evita duplicar taules i permet que les valoracions, les ressenyes, les llistes i els gèneres funcionin de la mateixa manera per als dos tipus de contingut.
 
-### 7.1 Tabla `users`
+### 7.1 Taula `users`
 
-Almacena las cuentas de los usuarios.
+Emmagatzema els comptes dels usuaris.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
-| `id` | BIGINT, PK | Identificador del usuario |
-| `name` | VARCHAR(255) | Nombre visible |
-| `email` | VARCHAR(255), UNIQUE | Correo electrónico |
-| `password` | VARCHAR(255) | Contraseña cifrada |
+| `id` | BIGINT, PK | Identificador de l'usuari |
+| `name` | VARCHAR(255) | Nom visible |
+| `email` | VARCHAR(255), UNIQUE | Adreça electrònica |
+| `password` | VARCHAR(255) | Contrasenya xifrada |
 | `role` | VARCHAR(30) | `user` o `admin` |
-| `avatar_path` | VARCHAR(255), NULL | Ruta del avatar |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `avatar_path` | VARCHAR(255), NULL | Ruta de l'avatar |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-La contraseña nunca se almacenará en texto plano. Laravel la guardará mediante hashing.
+La contrasenya no s'emmagatzemarà mai en text pla. Laravel la desarà mitjançant hashing.
 
-### 7.2 Tabla `titles`
+### 7.2 Taula `titles`
 
-Almacena películas y series.
+Emmagatzema pel·lícules i sèries.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
-| `id` | BIGINT, PK | Identificador del contenido |
+| `id` | BIGINT, PK | Identificador del contingut |
 | `type` | VARCHAR(20) | `movie` o `series` |
-| `title` | VARCHAR(255) | Título mostrado |
-| `original_title` | VARCHAR(255), NULL | Título original |
-| `slug` | VARCHAR(255), UNIQUE | Identificador legible para URLs |
-| `synopsis` | TEXT, NULL | Sinopsis |
-| `release_date` | DATE, NULL | Fecha de estreno |
-| `duration_minutes` | INTEGER, NULL | Duración de una película |
-| `seasons_count` | INTEGER, NULL | Número de temporadas |
-| `episodes_count` | INTEGER, NULL | Número de episodios |
-| `poster_path` | VARCHAR(255), NULL | Ruta del póster |
-| `backdrop_path` | VARCHAR(255), NULL | Ruta de la imagen de portada |
-| `trailer_url` | VARCHAR(500), NULL | URL del tráiler |
+| `title` | VARCHAR(255) | Títol que es mostra |
+| `original_title` | VARCHAR(255), NULL | Títol original |
+| `slug` | VARCHAR(255), UNIQUE | Identificador llegible per a les URL |
+| `synopsis` | TEXT, NULL | Sinopsi |
+| `release_date` | DATE, NULL | Data d'estrena |
+| `duration_minutes` | INTEGER, NULL | Durada d'una pel·lícula |
+| `seasons_count` | INTEGER, NULL | Nombre de temporades |
+| `episodes_count` | INTEGER, NULL | Nombre d'episodis |
+| `poster_path` | VARCHAR(255), NULL | Ruta del pòster |
+| `backdrop_path` | VARCHAR(255), NULL | Ruta de la imatge de portada |
+| `trailer_url` | VARCHAR(500), NULL | URL del tràiler |
 | `status` | VARCHAR(30) | `draft`, `published` o `archived` |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-### 7.3 Tabla `genres`
+### 7.3 Taula `genres`
 
-Almacena los géneros disponibles.
+Emmagatzema els gèneres disponibles.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
-| `id` | BIGINT, PK | Identificador del género |
-| `name` | VARCHAR(100), UNIQUE | Nombre del género |
-| `slug` | VARCHAR(120), UNIQUE | Nombre para URLs |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `id` | BIGINT, PK | Identificador del gènere |
+| `name` | VARCHAR(100), UNIQUE | Nom del gènere |
+| `slug` | VARCHAR(120), UNIQUE | Nom per a les URL |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-Ejemplos: acción, comedia, drama, ciencia ficción, terror, animación y documental.
+Exemples: acció, comèdia, drama, ciència-ficció, terror, animació i documental.
 
-### 7.4 Tabla `genre_title`
+### 7.4 Taula `genre_title`
 
-Tabla intermedia para relacionar contenidos y géneros.
+Taula intermèdia per relacionar continguts i gèneres.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
-| `title_id` | BIGINT, FK | Contenido relacionado |
-| `genre_id` | BIGINT, FK | Género relacionado |
+| `title_id` | BIGINT, FK | Contingut relacionat |
+| `genre_id` | BIGINT, FK | Gènere relacionat |
 
-La clave primaria será compuesta por `title_id` y `genre_id`.
+La clau primària serà composta pels camps `title_id` i `genre_id`.
 
-### 7.5 Tabla `people`
+### 7.5 Taula `people`
 
-Almacena las personas relacionadas con los contenidos.
+Emmagatzema les persones relacionades amb els continguts.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
 | `id` | BIGINT, PK | Identificador de la persona |
-| `name` | VARCHAR(255) | Nombre |
-| `biography` | TEXT, NULL | Biografía |
-| `birth_date` | DATE, NULL | Fecha de nacimiento |
-| `photo_path` | VARCHAR(255), NULL | Fotografía |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `name` | VARCHAR(255) | Nom |
+| `biography` | TEXT, NULL | Biografia |
+| `birth_date` | DATE, NULL | Data de naixement |
+| `photo_path` | VARCHAR(255), NULL | Fotografia |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-### 7.6 Tabla `credits`
+### 7.6 Taula `credits`
 
-Relaciona personas con películas o series.
+Relaciona persones amb pel·lícules o sèries.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
-| `id` | BIGINT, PK | Identificador de la relación |
-| `title_id` | BIGINT, FK | Contenido |
+| `id` | BIGINT, PK | Identificador de la relació |
+| `title_id` | BIGINT, FK | Contingut |
 | `person_id` | BIGINT, FK | Persona |
 | `role_type` | VARCHAR(30) | `actor`, `director`, `creator` o `writer` |
-| `character_name` | VARCHAR(255), NULL | Personaje interpretado |
-| `billing_order` | INTEGER, NULL | Orden de aparición |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `character_name` | VARCHAR(255), NULL | Personatge interpretat |
+| `billing_order` | INTEGER, NULL | Ordre d'aparició |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-### 7.7 Tabla `ratings`
+### 7.7 Taula `ratings`
 
-Almacena la puntuación que cada usuario da a un contenido.
+Emmagatzema la puntuació que cada usuari dona a un contingut.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
 | `id` | BIGINT, PK | Identificador |
-| `user_id` | BIGINT, FK | Usuario que puntúa |
-| `title_id` | BIGINT, FK | Contenido puntuado |
-| `score` | TINYINT o SMALLINT | Valor entre 1 y 10 |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `user_id` | BIGINT, FK | Usuari que puntua |
+| `title_id` | BIGINT, FK | Contingut puntuat |
+| `score` | TINYINT o SMALLINT | Valor entre 1 i 10 |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-Debe existir una restricción única sobre `user_id` y `title_id`.
+Hi haurà d'haver una restricció única sobre `user_id` i `title_id`.
 
-### 7.8 Tabla `reviews`
+### 7.8 Taula `reviews`
 
-Almacena las reseñas escritas por los usuarios.
+Emmagatzema les ressenyes escrites pels usuaris.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
 | `id` | BIGINT, PK | Identificador |
 | `user_id` | BIGINT, FK | Autor |
-| `title_id` | BIGINT, FK | Contenido reseñado |
-| `headline` | VARCHAR(255), NULL | Título de la reseña |
-| `body` | TEXT | Texto |
+| `title_id` | BIGINT, FK | Contingut ressenyat |
+| `headline` | VARCHAR(255), NULL | Títol de la ressenya |
+| `body` | TEXT | Text |
 | `status` | VARCHAR(30) | `pending`, `published` o `hidden` |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-### 7.9 Tabla `watchlists`
+### 7.9 Taula `watchlists`
 
-Representa las listas de un usuario.
+Representa les llistes d'un usuari.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
 | `id` | BIGINT, PK | Identificador |
-| `user_id` | BIGINT, FK | Propietario |
-| `name` | VARCHAR(100) | Nombre de la lista |
+| `user_id` | BIGINT, FK | Propietari |
+| `name` | VARCHAR(100) | Nom de la llista |
 | `type` | VARCHAR(30) | `favorites`, `watch_later`, `watched` o `custom` |
-| `description` | TEXT, NULL | Descripción |
-| `is_public` | BOOLEAN | Si otros usuarios pueden verla |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `description` | TEXT, NULL | Descripció |
+| `is_public` | BOOLEAN | Indica si altres usuaris la poden veure |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-### 7.10 Tabla `watchlist_title`
+### 7.10 Taula `watchlist_title`
 
-Relaciona contenidos con listas.
+Relaciona continguts amb llistes.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
-| `watchlist_id` | BIGINT, FK | Lista |
-| `title_id` | BIGINT, FK | Contenido |
-| `added_at` | TIMESTAMP | Fecha en que se añadió |
+| `watchlist_id` | BIGINT, FK | Llista |
+| `title_id` | BIGINT, FK | Contingut |
+| `added_at` | TIMESTAMP | Data en què s'hi ha afegit |
 
-La clave primaria será compuesta por `watchlist_id` y `title_id`.
+La clau primària serà composta pels camps `watchlist_id` i `title_id`.
 
-### 7.11 Tabla `comments`
+### 7.11 Taula `comments`
 
-Esta tabla es opcional. Se puede utilizar si se desea permitir comentarios sobre reseñas.
+Aquesta taula és opcional. Es pot utilitzar si es vol permetre fer comentaris sobre les ressenyes.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
 | `id` | BIGINT, PK | Identificador |
 | `user_id` | BIGINT, FK | Autor |
-| `review_id` | BIGINT, FK | Reseña comentada |
-| `body` | TEXT | Texto del comentario |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `review_id` | BIGINT, FK | Ressenya comentada |
+| `body` | TEXT | Text del comentari |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-### 7.12 Tabla `personal_access_tokens`
+### 7.12 Taula `personal_access_tokens`
 
-Laravel Sanctum puede crear esta tabla si se utiliza autenticación mediante tokens para una API.
+Laravel Sanctum pot crear aquesta taula si s'utilitza autenticació mitjançant tokens per a una API.
 
-| Campo | Tipo | Descripción |
+| Camp | Tipus | Descripció |
 |---|---|---|
 | `id` | BIGINT, PK | Identificador |
-| `tokenable_type` | VARCHAR(255) | Tipo de modelo |
-| `tokenable_id` | BIGINT | Identificador del modelo |
-| `name` | VARCHAR(255) | Nombre del token |
-| `token` | VARCHAR(64), UNIQUE | Token cifrado |
+| `tokenable_type` | VARCHAR(255) | Tipus de model |
+| `tokenable_id` | BIGINT | Identificador del model |
+| `name` | VARCHAR(255) | Nom del token |
+| `token` | VARCHAR(64), UNIQUE | Token xifrat |
 | `abilities` | TEXT, NULL | Permisos |
-| `last_used_at` | TIMESTAMP, NULL | Último uso |
-| `expires_at` | TIMESTAMP, NULL | Caducidad |
-| `created_at` | TIMESTAMP | Fecha de creación |
-| `updated_at` | TIMESTAMP | Fecha de modificación |
+| `last_used_at` | TIMESTAMP, NULL | Darrer ús |
+| `expires_at` | TIMESTAMP, NULL | Data de caducitat |
+| `created_at` | TIMESTAMP | Data de creació |
+| `updated_at` | TIMESTAMP | Data de modificació |
 
-## 8. Relaciones principales
+## 8. Relacions principals
 
-- Un usuario puede tener muchas valoraciones.
-- Un usuario puede escribir muchas reseñas.
-- Un usuario puede tener muchas listas.
-- Una película o serie puede tener muchas valoraciones.
-- Una película o serie puede tener muchas reseñas.
-- Una película o serie puede pertenecer a muchos géneros.
-- Un género puede estar asociado a muchas películas y series.
-- Una película o serie puede tener muchas personas relacionadas.
-- Una persona puede participar en muchos contenidos.
-- Una lista puede contener muchos contenidos.
-- Un contenido puede aparecer en muchas listas.
+- Un usuari pot tenir moltes valoracions.
+- Un usuari pot escriure moltes ressenyes.
+- Un usuari pot tenir moltes llistes.
+- Una pel·lícula o una sèrie pot tenir moltes valoracions.
+- Una pel·lícula o una sèrie pot tenir moltes ressenyes.
+- Una pel·lícula o una sèrie pot pertànyer a molts gèneres.
+- Un gènere pot estar associat a moltes pel·lícules i sèries.
+- Una pel·lícula o una sèrie pot tenir moltes persones relacionades.
+- Una persona pot participar en molts continguts.
+- Una llista pot contenir molts continguts.
+- Un contingut pot aparèixer en moltes llistes.
 
-## 9. Rutas principales
+## 9. Rutes principals
 
-### Rutas públicas
+### Rutes públiques
 
 ```text
 GET  /
@@ -415,7 +415,7 @@ GET  /genres/{genre}
 GET  /search
 ```
 
-### Rutas autenticadas
+### Rutes autenticades
 
 ```text
 GET    /profile
@@ -430,7 +430,7 @@ POST   /watchlists/{watchlist}/titles
 DELETE /watchlists/{watchlist}/titles/{title}
 ```
 
-### Rutas de administración
+### Rutes d'administració
 
 ```text
 GET    /admin
@@ -443,23 +443,23 @@ GET    /admin/reviews
 PUT    /admin/reviews/{review}/status
 ```
 
-## 10. Seguridad y gestión de secretos
+## 10. Seguretat i gestió de secrets
 
-El repositorio no deberá contener contraseñas, claves API ni tokens reales.
+El repositori no haurà de contenir contrasenyes, claus d'API ni tokens reals.
 
-Medidas obligatorias:
+Mesures obligatòries:
 
-- Incluir `.env` en `.gitignore`.
-- Añadir un archivo `.env.example` sin valores secretos.
-- Utilizar el sistema de hashing de Laravel para las contraseñas.
-- Validar todos los formularios mediante Form Requests o reglas de validación.
-- Utilizar autorización mediante middleware, policies o gates.
-- Escapar correctamente el contenido mostrado en las vistas.
-- Proteger las rutas administrativas.
-- No guardar claves en el código fuente.
-- Revisar el historial de Git antes de publicar el repositorio.
+- Incloure `.env` a `.gitignore`.
+- Afegir un fitxer `.env.example` sense valors secrets.
+- Utilitzar el sistema de hashing de Laravel per a les contrasenyes.
+- Validar tots els formularis mitjançant Form Requests o regles de validació.
+- Utilitzar l'autorització mitjançant middleware, policies o gates.
+- Escapar correctament el contingut que es mostra a les vistes.
+- Protegir les rutes d'administració.
+- No desar claus al codi font.
+- Revisar l'historial de Git abans de publicar el repositori.
 
-Ejemplo de `.env.example`:
+Exemple de `.env.example`:
 
 ```env
 APP_NAME=CineHub
@@ -478,79 +478,79 @@ DB_PASSWORD=
 TMDB_API_KEY=
 ```
 
-El valor real de `APP_KEY`, las contraseñas y cualquier clave externa se crearán únicamente en el entorno local.
+El valor real d'`APP_KEY`, les contrasenyes i qualsevol clau externa es crearan únicament a l'entorn local.
 
-## 11. Organización recomendada de GitHub
+## 11. Organització recomanada de GitHub
 
-El repositorio puede organizarse con:
+El repositori es pot organitzar amb:
 
-- Rama `main` para versiones estables.
-- Rama `develop` para integración.
-- Ramas de funcionalidad, por ejemplo `feature/catalogo` o `feature/valoraciones`.
-- Issues para cada funcionalidad.
-- Pull requests para integrar cambios.
-- Etiquetas como `backend`, `frontend`, `database`, `testing` y `documentation`.
-- Un README con instrucciones claras.
-- GitHub Actions para ejecutar tests y comprobaciones básicas.
+- Branca `main` per a les versions estables.
+- Branca `develop` per a la integració.
+- Branques de funcionalitat, per exemple `feature/catalogo` o `feature/valoraciones`.
+- Issues per a cada funcionalitat.
+- Pull requests per integrar canvis.
+- Etiquetes com `backend`, `frontend`, `database`, `testing` i `documentation`.
+- Un README amb instruccions clares.
+- GitHub Actions per executar proves i comprovacions bàsiques.
 
-Ejemplos de issues:
+Exemples d'issues:
 
-1. Crear proyecto Laravel.
-2. Diseñar migraciones de la base de datos.
-3. Implementar autenticación.
-4. Crear catálogo de películas y series.
-5. Añadir búsqueda y filtros.
-6. Implementar valoraciones.
-7. Implementar reseñas.
-8. Crear listas personales.
-9. Crear panel de administración.
-10. Añadir tests y documentación.
+1. Crear el projecte Laravel.
+2. Dissenyar les migracions de la base de dades.
+3. Implementar l'autenticació.
+4. Crear el catàleg de pel·lícules i sèries.
+5. Afegir la cerca i els filtres.
+6. Implementar les valoracions.
+7. Implementar les ressenyes.
+8. Crear les llistes personals.
+9. Crear el panell d'administració.
+10. Afegir proves i documentació.
 
-## 12. Tests recomendados
+## 12. Proves recomanades
 
-Se crearán tests para comprobar:
+Es crearan proves per comprovar:
 
-- Registro e inicio de sesión.
-- Acceso restringido a usuarios autenticados.
-- Acceso restringido al panel de administración.
-- Creación y edición de contenidos.
-- Búsqueda y filtros.
-- Valoraciones entre 1 y 10.
-- Impedimento de valoraciones duplicadas.
-- Creación de reseñas.
-- Edición únicamente de reseñas propias.
-- Añadir y eliminar contenidos de listas.
-- Relaciones entre modelos.
+- El registre i l'inici de sessió.
+- L'accés restringit als usuaris autenticats.
+- L'accés restringit al panell d'administració.
+- La creació i l'edició de continguts.
+- La cerca i els filtres.
+- Les valoracions entre 1 i 10.
+- La prevenció de valoracions duplicades.
+- La creació de ressenyes.
+- L'edició exclusiva de les ressenyes pròpies.
+- La incorporació i la retirada de continguts de les llistes.
+- Les relacions entre models.
 
-## 13. Demostración final
+## 13. Demostració final
 
-La demostración se realizará localmente y podrá seguir este orden:
+La demostració es farà localment i podrà seguir aquest ordre:
 
-1. Mostrar el repositorio de GitHub.
-2. Explicar la estructura de Laravel.
-3. Ejecutar la aplicación en local.
-4. Registrar o iniciar sesión con un usuario.
-5. Consultar el catálogo.
-6. Utilizar la búsqueda y los filtros.
-7. Abrir la ficha de una película o serie.
-8. Puntuar el contenido.
-9. Escribir una reseña.
-10. Añadir el contenido a favoritos o a una lista.
-11. Acceder al panel de administración.
-12. Mostrar las migraciones, seeders y tests.
-13. Enseñar que las credenciales no están publicadas en GitHub.
+1. Mostrar el repositori de GitHub.
+2. Explicar l'estructura de Laravel.
+3. Executar l'aplicació en local.
+4. Registrar-se o iniciar sessió amb un usuari.
+5. Consultar el catàleg.
+6. Utilitzar la cerca i els filtres.
+7. Obrir la fitxa d'una pel·lícula o una sèrie.
+8. Puntuar el contingut.
+9. Escriure una ressenya.
+10. Afegir el contingut als preferits o a una llista.
+11. Accedir al panell d'administració.
+12. Mostrar les migracions, els seeders i les proves.
+13. Ensenyar que les credencials no estan publicades a GitHub.
 
-## 14. Resultado esperado
+## 14. Resultat esperat
 
-El resultado será una aplicación Laravel funcional, documentada y versionada en GitHub que permita consultar y valorar películas y series, gestionar reseñas y organizar listas personales.
+El resultat serà una aplicació Laravel funcional, documentada i versionada a GitHub que permetrà consultar i valorar pel·lícules i sèries, gestionar ressenyes i organitzar llistes personals.
 
-El proyecto cumplirá los requisitos principales:
+El projecte complirà els requisits principals:
 
-- Backend desarrollado con Laravel.
-- Frontend libre.
-- Uso de una base de datos compatible.
-- Sin contraseñas ni claves API en el repositorio.
-- Uso obligatorio de GitHub.
-- Aplicación ejecutable y demostrable localmente.
-- Sin funcionalidades de inteligencia artificial para los usuarios.
-- Sin necesidad de despliegue.
+- Backend desenvolupat amb Laravel.
+- Frontend de lliure elecció.
+- Ús d'una base de dades compatible.
+- Sense contrasenyes ni claus d'API al repositori.
+- Ús obligatori de GitHub.
+- Aplicació executable i demostrable en local.
+- Sense funcionalitats d'intel·ligència artificial per als usuaris.
+- Sense necessitat de desplegament.

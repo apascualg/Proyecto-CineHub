@@ -9,10 +9,10 @@ class DatabaseSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_database_seeder_only_runs_the_tmdb_catalog_seeder(): void
+    public function test_database_seeder_creates_demo_users_without_tmdb_titles(): void
     {
         $this->seed();
-        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('users', 3);
         $this->assertDatabaseCount('titles', 0);
     }
 
@@ -20,7 +20,7 @@ class DatabaseSeederTest extends TestCase
     {
         $this->seed();
         $this->seed();
-        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('users', 3);
         $this->assertDatabaseCount('titles', 0);
     }
 }

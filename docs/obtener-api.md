@@ -1,41 +1,43 @@
-# Cómo obtener una API de TMDB
+# Com obtenir credencials de TMDB
 
-1. Crea una cuenta o inicia sesión en [themoviedb.org](https://www.themoviedb.org/).
-2. Desde un navegador de escritorio, abre [Configuración de API](https://www.themoviedb.org/settings/api).
-3. Solicita una clave de API para uso de desarrollador, completa la información de la aplicación y acepta los términos de uso de TMDB.
-4. Copia una de estas credenciales:
-   - **API Key (v3)**, o
+1. Crea un compte o inicia sessió a [themoviedb.org](https://www.themoviedb.org/).
+2. Des d'un navegador d'escriptori, obre la [configuració de l'API](https://www.themoviedb.org/settings/api).
+3. Sol·licita una credencial per a ús de desenvolupament, completa la informació de l'aplicació i accepta les condicions d'ús de TMDB.
+4. Copia una de les credencials següents:
+   - **API Key (v3)**, o bé
    - **API Read Access Token (v4)**.
 
-## Configuración en CineHub
+## Configuració a CineHub
 
-Abre el archivo `.env` de CineHub y configura **solo una** de las opciones siguientes:
+Obre el fitxer `.env` de CineHub i configura **només una** de les opcions següents.
 
-Para usar la clave v3:
+Per utilitzar la clau v3:
 
 ```dotenv
-TMDB_API_KEY=tu_clave_v3
+TMDB_API_KEY=la_teva_clau_v3
 TMDB_API_TOKEN=
 ```
 
-Para usar el token v4:
+Per utilitzar el token v4:
 
 ```dotenv
 TMDB_API_KEY=
-TMDB_API_TOKEN=tu_token_de_lectura_v4
+TMDB_API_TOKEN=el_teu_token_de_lectura_v4
 ```
 
-Guarda el archivo y ejecuta el seeder para importar el catálogo:
+Desa el fitxer i executa el seeder per iniciar la importació:
 
 ```bash
 php artisan config:clear
 php artisan db:seed
 ```
 
-La importación solo se realiza al ejecutar los seeders. TMDB es opcional: sin credenciales, `TmdbCatalogSeeder` no carga títulos; `UsersSeeder` sí crea las cuentas locales de ejemplo. Para navegar por un catálogo, configura TMDB o añade títulos a la base de datos.
+La importació s'executa en iniciar els seeders. TMDB és opcional: sense credencials, `TmdbCatalogSeeder` no importa títols, però `UsersSeeder` crea els comptes locals de mostra. Per disposar de contingut al catàleg, configura TMDB o afegeix títols des del panell d'administració.
 
-## Seguridad y uso
+## Seguretat i condicions d'ús
 
-- No compartas la clave o el token ni los publiques en GitHub. El archivo `.env` contiene secretos y no debe añadirse al repositorio.
-- No pongas credenciales reales en `.env.example`, documentación pública, commits o capturas.
-- Respeta los [términos de uso de la API de TMDB](https://www.themoviedb.org/documentation/api/terms-of-use) y los requisitos de atribución que establecen.
+- No comparteixis la clau ni el token, ni els publiquis a GitHub.
+- El fitxer `.env` conté secrets i no s'ha d'afegir al repositori.
+- No incloguis credencials reals a `.env.example`, a la documentació pública, als commits ni a les captures.
+- Respecta les [condicions d'ús de l'API de TMDB](https://www.themoviedb.org/documentation/api/terms-of-use) i els requisits d'atribució que estableixen.
+

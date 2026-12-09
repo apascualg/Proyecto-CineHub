@@ -1,93 +1,91 @@
-# Requisitos de autenticación y autorización
+# Requisits i criteris d'acceptació
 
-## Alcance
-Este documento define los requisitos implementados para el primer punto del trabajo de Adrián:
+## Rols
 
-- Registro de usuarios.
-- Inicio y cierre de sesión.
-- Perfil básico.
-- Roles `user` y `admin`.
-- Protección de rutas privadas.
-- Protección del panel de administración.
+- **Visitant:** no ha iniciat sessió.
+- **Usuari:** compte autenticat amb rol `user`.
+- **Administrador:** compte autenticat amb rol `admin`.
 
-## Actores
+## Històries d'usuari i criteris d'acceptació
 
-### Visitante
+### Accés i perfil
 
-Persona que todavía no ha iniciado sesión.
+**US-01 — Crear un compte.** Com a visitant, vull registrar-me per accedir a les funcions personals.
 
-### Usuario registrado
+- Cal indicar nom, correu vàlid i únic, contrasenya de 8 caràcters com a mínim i confirmació coincident.
+- El compte nou rep sempre el rol `user`; el formulari no pot assignar-se permisos d'administrador.
+- La contrasenya es desa amb hashing i, en completar el registre, s'inicia la sessió.
 
-Usuario con rol `user` que puede acceder a las zonas privadas y gestionar su propio perfil.
+**US-02 — Iniciar i tancar sessió.**
 
-### Administrador
+- Les credencials vàlides inicien sessió; les incorrectes mostren un error de validació.
+- La sessió es regenera en autenticar-se.
+- En tancar sessió, la sessió s'invalida i es regenera el token CSRF.
 
-Usuario con rol `admin` que puede acceder a las rutas administrativas.
+**US-03 — Gestionar el perfil.**
 
-## Requisitos funcionales
+- Un usuari autenticat pot consultar i actualitzar el nom i el correu.
+- El correu ha de continuar sent únic i el rol no es pot canviar des del perfil.
+- Un visitant no pot accedir a la pàgina de perfil.
 
-### RF-01: Registro
+### Catàleg
 
-Un visitante debe poder crear una cuenta proporcionando nombre, email y contraseña.
+**US-04 — Explorar continguts.**
 
-**Criterios de aceptación:**
+- Tothom pot veure l'inici, cercar títols i explorar títols publicats.
+- Es pot filtrar per tipus i gènere; els resultats es paginen i mantenen els filtres.
+- Els usuaris autenticats també poden filtrar per any, puntuació, director i actor.
+- Una fitxa pública només mostra títols publicats i les ressenyes aprovades.
+- «Sorprèn-me» dirigeix a un títol publicat i respecta els filtres aplicats.
 
-- El nombre es obligatorio.
-- El email debe tener formato válido y ser único.
-- La contraseña debe tener al menos 8 caracteres.
-- La confirmación de contraseña debe coincidir.
-- Las cuentas nuevas siempre se crean con rol `user`.
-- La contraseña se almacena cifrada.
-- Después del registro, el usuario queda autenticado.
+### Participació
 
-### RF-02: Inicio de sesión
+**US-05 — Puntuar un títol.**
 
-Un usuario registrado debe poder iniciar sesión con email y contraseña.
+- Només un usuari autenticat pot puntuar, amb un valor de l'1 al 10.
+- Cada usuari té una sola puntuació per títol; una nova tramesa actualitza l'anterior.
+- La mitjana mostrada incorpora la puntuació de TMDB quan existeix.
 
-**Criterios de aceptación:**
+**US-06 — Escriure i moderar ressenyes.**
 
-- Las credenciales correctas permiten iniciar sesión.
-- Las credenciales incorrectas muestran un error de validación.
-- La sesión se regenera después del login.
-- La opción de recordar sesión es opcional.
+- Un usuari pot crear una ressenya amb títol opcional i text.
+- Una ressenya nova queda pendent de moderació; l'autor la pot editar o eliminar.
+- Els usuaris veuen ressenyes aprovades; l'autor pot consultar les seves de pendents.
+- L'administrador pot aprovar, ocultar o eliminar ressenyes.
 
-### RF-03: Cierre de sesión
+**US-07 — Comentar ressenyes.**
 
-Un usuario autenticado debe poder cerrar sesión.
+- Un usuari pot comentar ressenyes a les quals té accés i gestionar els seus comentaris.
+- No pot editar o eliminar comentaris d'una altra persona ni comentar ressenyes pendents alienes.
 
-**Criterios de aceptación:**
+**US-08 — Organitzar títols en llistes.**
 
-- La sesión se invalida.
-- El token CSRF se regenera.
-- El usuario queda redirigido al login.
+- Un usuari pot afegir o treure títols de Favorits, Pendents i Vistos.
+- Pot crear i eliminar llistes personalitzades.
+- No es pot duplicar un mateix títol dins d'una llista; cada usuari només gestiona les seves llistes.
 
-### RF-04: Perfil
+### Administració i importació
 
-Un usuario autenticado debe poder consultar y modificar su nombre y email.
+**US-09 — Mantenir el catàleg.**
 
-**Criterios de aceptación:**
+- Només l'administrador accedeix al panell i pot gestionar títols, gèneres, persones i crèdits.
+- Pot activar o desactivar títols, gestionar usuaris i moderar ressenyes.
+- Un usuari sense rol d'administrador rep una resposta HTTP 403 a les rutes d'administració.
 
-- Un visitante no puede acceder al perfil.
-- El email debe continuar siendo único.
-- El usuario no puede modificar su propio rol desde el formulario.
-- Si cambia el email, la verificación de email se reinicia.
+**US-10 — Importar des de TMDB.**
 
-### RF-05: Autorización administrativa
+- La integració és opcional i accepta una clau API v3 o un token de lectura v4 configurat al `.env`.
+- Sense credencials, l'aplicació no fa peticions d'importació a TMDB.
+- La importació deduplica els títols i es pot executar per lots; no publica secrets al repositori.
 
-Solo los usuarios con rol `admin` pueden acceder al panel de administración.
+## Requisits no funcionals
 
-**Criterios de aceptación:**
+- L'aplicació s'executa localment amb Laravel, Blade, MySQL i Vite.
+- L'autenticació, els permisos, la validació i l'escapament de sortida s'apliquen al servidor.
+- Les contrasenyes i les credencials externes no es desen en text pla ni es publiquen.
+- Les operacions principals disposen de proves automatitzades PHPUnit.
+- La interfície és adaptable i disposa de missatges de validació i resultat.
 
-- Un visitante es redirigido al login.
-- Un usuario `user` recibe una respuesta HTTP `403`.
-- Un usuario `admin` recibe acceso correcto.
-- Ocultar un enlace en la interfaz no sustituye la comprobación del middleware.
+## Fora d'abast
 
-## Requisitos no funcionales
-
-- Las contraseñas no se almacenan en texto plano.
-- Las rutas privadas utilizan el middleware `auth`.
-- Las rutas administrativas utilizan `auth` y `admin`.
-- Las validaciones se realizan mediante Form Requests.
-- La funcionalidad debe tener tests automatizados.
-- No se deben incluir contraseñas reales en el repositorio.
+No s'ofereixen recomanacions d'IA, chatbot, cerca semàntica, resum automàtic ni desplegament públic obligatori.

@@ -1,33 +1,48 @@
-# Release Notes
-## [v1.0]
-- Añadida autenticación de usuarios.
-- Añadidos roles `user` y `admin`.
-- Protegidas las rutas administrativas.
-- Añadidos tests de autenticación y autorización.
-- Fallan 2 test al hacer `php artisan test tests/Feature/Auth tests/Feature/Profile`. Se arreglará en próximas actualizaciones.
+# Registre de versions de CineHub
 
-## [v1.1]
-- Archivo `app\Http\Controllers\Auth\ProfileController.php` modificado. Había una redirección sin cabecera que hacía que 2 de los 9 tests dieran error.
+## v0.1 — Proposta inicial
 
-## [v1.2]
-- Añadidas factories para todos los modelos del dominio.
-- Añadidos seeders de usuarios, catálogo e interacciones de demostración.
-- Añadidas películas, series, géneros, personas, créditos, valoraciones, reseñas, comentarios y listas de prueba.
-- Verificada la ejecución repetida de los seeders sin duplicar datos.
-- Añadidas pruebas específicas para los seeders.
-## [v1.2.1]
-- Errores de filtraje parcialmente arreglados.
-## [v1.2.2]
-- Errores de filtraje corregidos.
-- Añadidos comentarios sobre reseñas y moderación administrativa.
-- Añadidas listas personales de favoritos, pendientes y vistos.
-- Ampliado el perfil con valoraciones, reseñas y listas.
-- Añadido el usuario administrador local `root@cinehub.test`.
-- Añadidas listas personalizadas, estadísticas personales y el botón «Sorpréndeme».
-- Añadidos filtros de estado para la moderación de reseñas.
-- La suite completa queda en 40 tests superados.
+**9 de novembre de 2026**
 
-## [Unreleased]
-- Completados el catálogo público con filtros y paginación, la administración y la importación progresiva desde TMDB.
-- Integradas las funcionalidades de usuario, incluidos comentarios, listas personalizadas y perfil.
-- La última ejecución documentada de la suite completa superó 86 tests con 356 assertions.
+- Creació de la proposta inicial de CineHub i de la documentació del projecte.
+- Definició de l'abast, les funcionalitats previstes i el disseny inicial.
+
+## v0.2 — Base de dades i autenticació
+
+**10–16 de novembre de 2026**
+
+- Creació dels models i les migracions principals del catàleg i de les interaccions.
+- Incorporació del registre, l'inici de sessió, els perfils i els rols `user` i `admin`.
+- Protecció de les rutes d'administració i afegiment de les primeres proves d'autenticació i autorització.
+
+## v0.3 — Catàleg i interaccions
+
+**16–17 de novembre de 2026**
+
+- Incorporació de la cerca i els filtres del catàleg, les fitxes dels títols i les llistes de dades de demostració.
+- Afegiment de valoracions, ressenyes moderables i comentaris.
+- Millores de la interfície i correccions del perfil.
+
+## v0.4 — Integració amb TMDB
+
+**23–30 de novembre de 2026**
+
+- Importació opcional de pel·lícules i sèries des de TMDB.
+- Càrrega progressiva per lots i en segon pla, amb deduplicació de títols.
+- Incorporació de la informació sobre plataformes de reproducció.
+
+## v0.5 — Administració i documentació
+
+**1–7 de desembre de 2026**
+
+- Ampliació de les eines d'administració per gestionar el catàleg, les persones, els gèneres, els crèdits i els usuaris.
+- Millores de la moderació de ressenyes, la paginació i les accions disponibles.
+- Actualització del manual, les captures, la documentació d'instal·lació i les proves.
+
+## v1.0 — Lliurament final
+
+**9 de desembre de 2026**
+
+- Consolidació de les funcionalitats del catàleg, els comptes, les interaccions, l'administració i la integració opcional amb TMDB.
+- Actualització de la documentació final del projecte.
+- Verificació final: 91 proves superades i 394 assercions.

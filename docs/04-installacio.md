@@ -1,80 +1,60 @@
-## Guía de instalación
-### Requisitos previos
-- API de TMDB (opcional): [guía de configuración](./obtener-api.md)
-- PHP 8.3 o superior, con las extensiones `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `mbstring`, `openssl`, `pcre`, `pdo`, `session`, `tokenizer`, `xml` y `pdo_mysql`.
-- Node.js `^20.19.0` o `>=22.12.0`.
-- MySQL en ejecución.
+# Instal·lació local
 
-### Instalar y configurar
+## Requisits
 
-Descargamos este proyecto con la siguiente comanda:
-```bash
-git clone https://github.com/apascualg/Proyecto-CineHub.git
-```
-Desde la carpeta raíz del proyecto, instala las dependencias de PHP y JavaScript:
+- PHP 8.3 o superior i les extensions indicades al [README](../README.md).
+- Composer, Node.js `^20.19.0` o `>=22.12.0`, i npm.
+- MySQL en execució i una base de dades local.
+- Credencial TMDB v3 o v4 només si es vol importar el catàleg extern.
 
-```bash
-composer install
-npm install
-```
+## Passos
 
-Crea el archivo de entorno. En PowerShell:
+1. Obre un terminal a la carpeta pare on vulguis desar el projecte. No cal crear abans un projecte Laravel ni una carpeta `Proyecto-CineHub`: el repositori ja conté l'aplicació. Executa les ordres següents des d'aquesta carpeta pare; `git clone` crearà la carpeta del projecte:
 
-```powershell
-Copy-Item .env.example .env
-```
+   ```bash
+   git clone https://github.com/apascualg/Proyecto-CineHub.git
+   cd Proyecto-CineHub
+   ```
 
-En macOS o Linux:
+2. Instal·la dependències:
 
-```bash
-cp .env.example .env
-```
+   ```bash
+   composer install
+   npm install
+   ```
 
-Crea una base de datos MySQL llamada `cinehub` y configura en `.env` sus credenciales:
+3. Crea la configuració local:
 
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=cinehub
-DB_USERNAME=root
-DB_PASSWORD=
-```
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-Genera la clave, crea las tablas y ejecuta el seeder. Si configuras credenciales de TMDB en `.env`, este importa títulos desde TMDB:
+   A macOS o Linux, fes servir `cp .env.example .env`. Configura a `.env` la base de dades MySQL, per exemple `DB_DATABASE=cinehub`, `DB_USERNAME` i `DB_PASSWORD`. Si faràs servir TMDB, configura només una credencial, `TMDB_API_KEY` o `TMDB_API_TOKEN`.
 
-```bash
-php artisan key:generate
-php artisan migrate --seed
-# La importación desde TMDB puede tardar unos minutos.
-```
+4. Genera la clau de l'aplicació, crea l'esquema i executa els seeders:
 
-Para aplicar solo las migraciones, sin ejecutar el seeder:
+   ```bash
+   php artisan key:generate
+   php artisan migrate --seed
+   ```
 
-```bash
-php artisan migrate
-```
+   Els seeders creen els comptes locals de mostra. Si TMDB està configurat, també s'importa un primer lot. Sense credencials, cal afegir títols des de l'administració o configurar TMDB per tenir contingut al catàleg.
 
-`php artisan migrate` aplica las migraciones pendientes sin borrar los datos existentes. Para reconstruir la base de datos local y volver a ejecutar el seeder:
+5. Inicia l'aplicació i els serveis necessaris:
 
-```bash
-php artisan migrate:fresh --seed
-```
+   ```bash
+   composer run start
+   ```
 
-> **Atención:** `migrate:fresh` elimina todas las tablas y sus datos antes de crearlas de nuevo. Úsalo solo en desarrollo. La importación de títulos requiere credenciales de TMDB.
+   L'script inicia el servidor Laravel, el worker de cua i Vite. Obre `http://127.0.0.1:8000`. No cal executar `php artisan serve` ni `npm run dev` en altres terminals.
 
-Si Git muestra un error de `dubious ownership`, puedes marcar como seguro el directorio concreto del repositorio:
+## Base de dades de proves
 
-```bash
-git config --global --add safe.directory "D:/ruta/al/repositorio"
-```
+PHPUnit configura `DB_DATABASE=cinehub_test` i força les credencials TMDB buides. Crea aquesta base de dades a MySQL abans d'executar `php artisan test`; no apuntis les proves a una base de dades amb dades que vulguis conservar.
 
-La ruta debe ser la ruta absoluta de la carpeta del repositorio en tu equipo. Este ajuste confía ese repositorio para Git; no indica que todo el dispositivo sea seguro. No lo añadas si Git no muestra ese error.
+## Comandes útils
 
-Para iniciar la aplicación, Laravel, el servidor de Vite y el worker de colas, ejecuta:
-
-```bash
-composer run start
-```
-
-Este script inicia el servidor de Laravel, el worker de colas y Vite. Abre `http://127.0.0.1:8000` en el navegador. Si prefieres iniciar solo el servidor de Laravel, ejecuta `php artisan serve` y, en otra terminal, `npm run dev`. Para generar los recursos frontend antes de iniciar la aplicación, ejecuta `npm run build`. La integración con TMDB es opcional; solo se necesita configurar una clave o token en `.env` para importar su catálogo.
+- `php artisan migrate`: aplica migracions pendents sense esborrar dades.
+- `php artisan db:seed`: torna a executar els seeders.
+- `php artisan migrate:fresh --seed`: elimina totes les taules i dades de la base seleccionada i les recrea; només per a desenvolupament.
+- `php artisan route:list`: mostra les rutes registrades.
